@@ -10,7 +10,7 @@ Curso: SOFT-01 Principios de Programación 1 — Sección SCP0.
 ## Ejercicio 1
 Calculo de recursos necesarios para la mision
 ## Ejercicio 2
-Vericiacion de combustible para la mision
+Verificacion de combustible para la mision
 
 ## Ejercicio 3
 Verifica si el oxígeno y las provisiones disponibles son suficientes para la tripulación.
