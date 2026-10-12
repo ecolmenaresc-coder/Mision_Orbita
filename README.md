@@ -7,7 +7,7 @@ Curso: SOFT-01 Principios de Programación 1 — Sección SCP0.
 -Ethan Joseph Colmenares Castillo
 -Victor Alesandro Chacon Alfaro
 
-## Ejericio 1
+## Ejercicio 1
 Calculo de recursos necesarios para la mision
 ## Ejercicio 2
 Vericiacion de combustible para la mision
