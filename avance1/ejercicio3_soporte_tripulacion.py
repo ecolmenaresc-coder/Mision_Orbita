@@ -14,7 +14,7 @@ oxigeno_requerido = int(input("Oxigeno requerido (unidades): "))
 provisiones_disponibles = int(input("Provisiones disponibles (unidades): "))
 provisiones_requeridas = int(input("Provisiones requeridas (unidades): "))
 
-#Desicion y salida: ambos deben alcanzar lo requerido
+#Decision y salida: ambos deben alcanzar lo requerido
 if oxigeno_disponible >= oxigeno_requerido and provisiones_disponibles >= provisiones_requeridas:
     print("La nave posee recursos suficientes para la tripulación.")
 
