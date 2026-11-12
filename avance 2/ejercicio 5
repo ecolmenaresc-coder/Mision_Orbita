@@ -1,1 +1,85 @@
+'''
 
+Descripción
+En el primer avance la duración del viaje era un dato de entrada. En este ejercicio el usuario
+selecciona un destino y el programa determina automáticamente la duración del viaje
+mediante una condicional múltiple. Luego, mediante una condicional anidada dentro de
+la rama de opción válida, decide si la misión puede autorizarse con los recursos disponibles.
+
+Datos solicitados
+● Nombre de la misión.
+● Cantidad de tripulantes.
+● Opción de destino.
+● Combustible disponible.
+● Oxígeno disponible.
+● Energía disponible.
+● Provisiones disponibles.
+
+Destinos
+Luna 3
+Marte 5 
+Europa 7
+'''
+
+# ============================================================
+# Archivo: ejercicio5.py
+# Curso: SOFT-01 Principios de Programación 1 - Sección SCP0
+# Integrantes: Alesandro Chacon Alfaro, Ethan Colmenares Castillo, Leidy Colorado Vega
+# Fecha: 15/11/2026 Versión: 1.0
+# Descripción: Simulación de viaje hacia el destino.
+# ============================================================
+
+# Declaracion de constantes: valores fijos de la mision definidos al inicio para no repetirlos como numeros sueltos en las formulas
+CONSUMO_COMBUSTIBLE_DIARIO = 8
+RESERVA_COMBUSTIBLE = 10
+CONSUMO_OXIGENO_DIARIO = 2
+OXIGENO_EMERGENCIA = 5
+CONSUMO_ENERGIA_DIARIO = 5
+ENERGIA_EXPLORACION = 10
+PROVISIONES_ADICIONALES = 3
+
+# Entrada: valores solicitados al usuario que seran utilizados en el bloque de procesamiento para luego ser mostrados en la terminal.
+nombre_mision = input("Escribe el nombre de la mision: ")
+cantidad_tripulantes = int(input("Ingrese la cantidad de tripulantes: "))
+
+# Procesamiento: bloque de codigo que incluye los elementos constantes y de entrada para procesar la informacion que luego sera mostrada en la salida y terminal. 
+# Esto es requerido para calcular recursos necesarios para completar el viaje.
+combustible_ida = dias_llegar_destino * CONSUMO_COMBUSTIBLE_DIARIO 
+combustible_regreso = dias_llegar_destino * CONSUMO_COMBUSTIBLE_DIARIO 
+total_combustible = combustible_ida + combustible_regreso + RESERVA_COMBUSTIBLE
+oxigeno = (cantidad_tripulantes * CONSUMO_OXIGENO_DIARIO) * dias_llegar_destino + OXIGENO_EMERGENCIA 
+energia_requerida = (dias_llegar_destino * CONSUMO_ENERGIA_DIARIO) + ENERGIA_EXPLORACION 
+provision_requerida = (cantidad_tripulantes * dias_llegar_destino) + PROVISIONES_ADICIONALES
+
+'''
+def crear_lista_compras():
+    print("Bienvenid@ al sistema de creacion de listas de compras")
+    lista = ""
+    while(True):
+        print("1. Agregar productos a la lista")
+        print("2. Mostrar la lista")
+        print("3. Salir")
+        opcion = input("Cual opcion quiere hacer?: ")
+        match opcion:
+            case "1":
+                producto = input("Cual producto quiere agregar?: ")
+                lista += (producto + "\n")
+            case "2":
+                print(lista)
+            case "3":
+                break
+            case _:
+                print("Opcion no es valida")
+
+crear_lista_compras(
+'''
+while(True)
+    match opcion:
+        case "1":
+            
+        case "2":
+            
+        case "3":
+            
+        case _:
+            print("Opcion no es valida")
