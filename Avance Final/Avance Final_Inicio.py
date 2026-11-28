@@ -1,5 +1,6 @@
 # Avance Final
 
+# Declaracion de constantes: valores fijos de la mision definidos al inicio para no repetirlos como numeros sueltos en las formulas
 CONSUMO_COMBUSTIBLE_DIARIO = 8
 RESERVA_COMBUSTIBLE = 10
 CONSUMO_OXIGENO_DIARIO = 2
@@ -22,18 +23,11 @@ def calculo_recursos(cantidad_tripulantes, dias_llegar_destino):
 
 # ============================================================
 
-# Declaracion de constantes: valores fijos de la mision definidos al inicio para no repetirlos como numeros sueltos en las formulas.
-RESERVA_COMBUSTIBLE = 10
-MARGEN_MINIMO_COMBUSTIBLE = 10
+MARGEN_MINIMO_COMBUSTIBLE = 10 #se tiene que agregar a la declaracion de constantes del ejercicio 1
 
-# Entrada: valores solicitados al usuario que seran utilizados en el bloque de procesamiento para luego ser mostrados en la terminal.
-combustible_disponible = int(input("Ingrese la cantidad de combustible disponible: "))
-combustible_ida = int(input("Ingrese la cantidad de combustible requerido para llegar: "))
-combustible_regreso = int(input("Ingrese la cantidad de combustible requerido en el regreso: "))
+def verificarCombustible(combustibleDisponible, combustibleTotalRequerido): #se agrega debajo de las constantes del ejercicio 1    
+    
 
-# Procesamiento: se calcula el combustible total requerido sumando ida, regreso y reserva, ya que llegar al destino no basta si no alcanza para volver. 
-# Luego se calcula el combustible adicional para saber cuánto margen queda después de cubrir la misión.
-combustible_total_requerido = combustible_ida + combustible_regreso + RESERVA_COMBUSTIBLE
 combustible_adicional = combustible_disponible - combustible_total_requerido
 
 # Decision: se mide el combustible adicional contra el margen minimo para advertir al usuario si el margen es bajo o no.
