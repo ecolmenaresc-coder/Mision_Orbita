@@ -1,6 +1,5 @@
 # Avance Final
 
-# Declaracion de constantes: valores fijos de la mision definidos al inicio para no repetirlos como numeros sueltos en las formulas
 CONSUMO_COMBUSTIBLE_DIARIO = 8
 RESERVA_COMBUSTIBLE = 10
 CONSUMO_OXIGENO_DIARIO = 2
@@ -9,33 +8,25 @@ CONSUMO_ENERGIA_DIARIO = 5
 ENERGIA_EXPLORACION = 10
 PROVISIONES_ADICIONALES = 3
 
-# Entrada: valores solicitados al usuario que seran utilizados en el bloque de procesamiento para luego ser mostrados en la terminal.
-nombre_mision = input("Escribe el nombre de la mision: ")
-cantidad_tripulantes = int(input("Ingrese la cantidad de tripulantes: "))
-dias_llegar_destino = int(input("Ingrese la cantidad de duracion estimada para llegar al destino: "))
-
-# Procesamiento: bloque de codigo que incluye los elementos constantes y de entrada para procesar la informacion que luego sera mostrada en la salida y terminal. Esto es requerido para calcular recursos necesarios para completar el viaje.
-combustible_ida = dias_llegar_destino * CONSUMO_COMBUSTIBLE_DIARIO 
-combustible_regreso = dias_llegar_destino * CONSUMO_COMBUSTIBLE_DIARIO 
-total_combustible = combustible_ida + combustible_regreso + RESERVA_COMBUSTIBLE
-oxigeno = (cantidad_tripulantes * CONSUMO_OXIGENO_DIARIO) * dias_llegar_destino + OXIGENO_EMERGENCIA 
-energia_requerida = (dias_llegar_destino * CONSUMO_ENERGIA_DIARIO) + ENERGIA_EXPLORACION 
-provision_requerida = (cantidad_tripulantes * dias_llegar_destino) + PROVISIONES_ADICIONALES
-
-# Salida: bloque que se utiliza para los elementos utilizados en el codigo que requieran verse en la terminal puedan ser mostrados. Esto es necesario para mostrar los recursos requeridos para completar el viaje.
-print(f"Mision: {nombre_mision}")
-print(f"Tripulantes: {cantidad_tripulantes}")
-print(f"Duracion estimada hasta el destino: {dias_llegar_destino} dias\n")
-print(f"Combustible para llegar: {combustible_ida} unidades")
-print(f"Combustible para regresar: {combustible_regreso} unidades")
-print(f"Reserva de combustible: {RESERVA_COMBUSTIBLE} unidades")
-print(f"Combustible total requerido: {total_combustible} unidades\n")
-print(f"Oxigeno requerido: {oxigeno} unidades")
-print(f"Energia requerida: {energia_requerida} unidades")
-print(f"Provisiones requeridas: {provision_requerida} unidades")
-
-
-    
+def calculo_recursos(cantidad_tripulantes, dias_llegar_destino):
+    nombre_mision = input("Escribe el nombre de la mision: ")
+    combustible_ida = dias_llegar_destino * CONSUMO_COMBUSTIBLE_DIARIO 
+    combustible_regreso = dias_llegar_destino * CONSUMO_COMBUSTIBLE_DIARIO 
+    total_combustible = combustible_ida + combustible_regreso + RESERVA_COMBUSTIBLE
+    oxigeno = (cantidad_tripulantes * CONSUMO_OXIGENO_DIARIO) * dias_llegar_destino + OXIGENO_EMERGENCIA 
+    energia_requerida = (dias_llegar_destino * CONSUMO_ENERGIA_DIARIO) + ENERGIA_EXPLORACION 
+    provision_requerida = (cantidad_tripulantes * dias_llegar_destino) + PROVISIONES_ADICIONALES
+    print(f"Mision: {nombre_mision}")
+    print(f"Tripulantes: {cantidad_tripulantes}")
+    print(f"Duracion estimada hasta el destino: {dias_llegar_destino} dias\n")
+    print(f"Combustible para llegar: {combustible_ida} unidades")
+    print(f"Combustible para regresar: {combustible_regreso} unidades")
+    print(f"Reserva de combustible: {RESERVA_COMBUSTIBLE} unidades")
+    print(f"Combustible total requerido: {total_combustible} unidades\n")
+    print(f"Oxigeno requerido: {oxigeno} unidades")
+    print(f"Energia requerida: {energia_requerida} unidades")
+    print(f"Provisiones requeridas: {provision_requerida} unidades")
+   
 
 
 
