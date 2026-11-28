@@ -9,30 +9,17 @@ ENERGIA_EXPLORACION = 10
 PROVISIONES_ADICIONALES = 3
 
 def calculo_recursos(cantidad_tripulantes, dias_llegar_destino):
-    nombre_mision = input("Escribe el nombre de la mision: ")
     combustible_ida = dias_llegar_destino * CONSUMO_COMBUSTIBLE_DIARIO 
     combustible_regreso = dias_llegar_destino * CONSUMO_COMBUSTIBLE_DIARIO 
     total_combustible = combustible_ida + combustible_regreso + RESERVA_COMBUSTIBLE
     oxigeno = (cantidad_tripulantes * CONSUMO_OXIGENO_DIARIO) * dias_llegar_destino + OXIGENO_EMERGENCIA 
     energia_requerida = (dias_llegar_destino * CONSUMO_ENERGIA_DIARIO) + ENERGIA_EXPLORACION 
     provision_requerida = (cantidad_tripulantes * dias_llegar_destino) + PROVISIONES_ADICIONALES
-    print(f"Mision: {nombre_mision}")
-    print(f"Tripulantes: {cantidad_tripulantes}")
-    print(f"Duracion estimada hasta el destino: {dias_llegar_destino} dias\n")
-    print(f"Combustible para llegar: {combustible_ida} unidades")
-    print(f"Combustible para regresar: {combustible_regreso} unidades")
-    print(f"Reserva de combustible: {RESERVA_COMBUSTIBLE} unidades")
-    print(f"Combustible total requerido: {total_combustible} unidades\n")
-    print(f"Oxigeno requerido: {oxigeno} unidades")
-    print(f"Energia requerida: {energia_requerida} unidades")
-    print(f"Provisiones requeridas: {provision_requerida} unidades")
-   
+    return {"combustible_ida": combustible_ida, "combustible_regreso": combustible_regreso,
+            "total_combustible": total_combustible, "oxigeno": oxigeno,
+            "energia_requerida": energia_requerida, "provision_requerida": provision_requerida
+            }
 
-
-
-
-    
-    
 # ============================================================
 
 # Declaracion de constantes: valores fijos de la mision definidos al inicio para no repetirlos como numeros sueltos en las formulas.
