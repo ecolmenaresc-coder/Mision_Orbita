@@ -70,4 +70,3 @@ print(f"La reserva de emergencia disponible es de: {RESERVA_COMBUSTIBLE} unidade
 print(f"El combustible total requerido es de: {combustible_total_requerido} unidades.")
 print(f"El combustible disponible despues de la mision es de: {combustible_adicional} unidades.")
 
-#test
