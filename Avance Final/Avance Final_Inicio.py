@@ -48,15 +48,12 @@ def verificarCombustible(combustibleDisponible, combustibleTotalRequerido): #se 
 
 combustible_adicional = combustible_disponible - combustible_total_requerido
 
-# Decision: se mide el combustible adicional contra el margen minimo para advertir al usuario si el margen es bajo o no.
+# Salida: bloque que se utiliza para los elementos utilizados en el codigo que requieran verse en la terminal puedan ser mostrados. Esto es necesario para mostrar los recursos requeridos para completar el viaje.
+print(f"Combustible disponible: {combustibleDisponible} unidades")
+print(f"Combustible total requerido: {combustibleTotalRequerido} unidades")
+print(f"Margen adicional de combustible: {combustibleAdicional} unidades")
+
+
+# Se advierte incluso si alcanza para la misión, pero sobra poco.
 if combustible_adicional < MARGEN_MINIMO_COMBUSTIBLE:
     print("Advertencia: el margen adicional de combustible es bajo.")
-
-# Salida: bloque que se utiliza para los elementos utilizados en el codigo que requieran verse en la terminal puedan ser mostrados. Esto es necesario para mostrar los recursos requeridos para completar el viaje.
-print(f"El combustible disponible para la mision es: {combustible_disponible} unidades.")
-print(f"El combustible requerido para llegar es: {combustible_ida} unidades.")
-print(f"El combustible requerido para regresar es: {combustible_regreso} unidades.")
-print(f"La reserva de emergencia disponible es de: {RESERVA_COMBUSTIBLE} unidades.")
-print(f"El combustible total requerido es de: {combustible_total_requerido} unidades.")
-print(f"El combustible disponible despues de la mision es de: {combustible_adicional} unidades.")
-
