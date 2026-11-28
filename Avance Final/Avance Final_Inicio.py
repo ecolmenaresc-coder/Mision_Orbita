@@ -1,13 +1,5 @@
 # Avance Final
 
-# ============================================================
-# Archivo: ejercicio1.py
-# Curso: SOFT-01 Principios de Programación 1 - Sección SCP0
-# Integrantes: Alesandro Chacon Alfaro, Ethan Colmenares Castillo, Leidy Colorado Vega
-# Fecha: 12/10/2026 Versión: 1.0
-# Descripción: Calculo de recursos necesarios para una misión.
-# ============================================================
-
 # Declaracion de constantes: valores fijos de la mision definidos al inicio para no repetirlos como numeros sueltos en las formulas
 CONSUMO_COMBUSTIBLE_DIARIO = 8
 RESERVA_COMBUSTIBLE = 10
