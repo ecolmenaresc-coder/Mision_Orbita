@@ -44,6 +44,9 @@ if combustible_adicional < MARGEN_MINIMO_COMBUSTIBLE:
 
 # Ejercicio 3
 
+def verificarOxigenoYProvisiones(oxigenoDisponible, oxigenoRequerido, provisionesDisponibles, provisionesRequeridas):
+    return oxigenoDisponible >= oxigenoRequerido and provisionesDisponibles >= provisionesRequeridas
+
 # ============================================================
 
 # Ejercicio 4
