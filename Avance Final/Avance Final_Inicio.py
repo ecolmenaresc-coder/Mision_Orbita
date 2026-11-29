@@ -9,16 +9,16 @@ CONSUMO_ENERGIA_DIARIO = 5
 ENERGIA_EXPLORACION = 10
 PROVISIONES_ADICIONALES = 3
 
-def calculo_recursos(cantidad_tripulantes, dias_llegar_destino):
-    combustible_ida = dias_llegar_destino * CONSUMO_COMBUSTIBLE_DIARIO 
-    combustible_regreso = dias_llegar_destino * CONSUMO_COMBUSTIBLE_DIARIO 
-    total_combustible = combustible_ida + combustible_regreso + RESERVA_COMBUSTIBLE
-    oxigeno = (cantidad_tripulantes * CONSUMO_OXIGENO_DIARIO) * dias_llegar_destino + OXIGENO_EMERGENCIA 
-    energia_requerida = (dias_llegar_destino * CONSUMO_ENERGIA_DIARIO) + ENERGIA_EXPLORACION 
-    provision_requerida = (cantidad_tripulantes * dias_llegar_destino) + PROVISIONES_ADICIONALES
-    return {"combustible_ida": combustible_ida, "combustible_regreso": combustible_regreso,
-            "total_combustible": total_combustible, "oxigeno": oxigeno,
-            "energia_requerida": energia_requerida, "provision_requerida": provision_requerida
+def calcularRecursos(cantidadTripulantes, diasLlegarDestino):
+    combustibleIda = diasLlegarDestino * CONSUMO_COMBUSTIBLE_DIARIO
+    combustibleRegreso = diasLlegarDestino * CONSUMO_COMBUSTIBLE_DIARIO
+    totalCombustible = combustibleIda + combustibleRegreso + RESERVA_COMBUSTIBLE
+    oxigeno = (cantidadTripulantes * CONSUMO_OXIGENO_DIARIO) * diasLlegarDestino + OXIGENO_EMERGENCIA
+    energiaRequerida = (diasLlegarDestino * CONSUMO_ENERGIA_DIARIO) + ENERGIA_EXPLORACION
+    provisionRequerida = (cantidadTripulantes * diasLlegarDestino) + PROVISIONES_ADICIONALES
+    return {"combustibleIda": combustibleIda, "combustibleRegreso": combustibleRegreso,
+            "totalCombustible": totalCombustible, "oxigeno": oxigeno,
+            "energiaRequerida": energiaRequerida, "provisionRequerida": provisionRequerida
             }
 
 # ============================================================
