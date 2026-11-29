@@ -49,4 +49,20 @@ def verificarOxigenoYProvisiones(oxigenoDisponible, oxigenoRequerido, provisione
 
 # ============================================================
 
-# Ejercicio 4
+# Ejercicio 4 (Alessandro)
+
+# ============================================================
+
+# Ejercicio 5 (Ethan)
+
+# ============================================================
+
+# Ejercicio 6 (Alessandro)
+
+# ============================================================
+
+# Ejercicio 7 (Ethan)
+
+# ============================================================
+
+# Ejercicio 8 (Alessandro)
