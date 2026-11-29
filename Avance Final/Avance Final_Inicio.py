@@ -8,6 +8,7 @@ OXIGENO_EMERGENCIA = 5
 CONSUMO_ENERGIA_DIARIO = 5
 ENERGIA_EXPLORACION = 10
 PROVISIONES_ADICIONALES = 3
+MARGEN_MINIMO_COMBUSTIBLE = 10
 
 def calcularRecursos(cantidadTripulantes, diasLlegarDestino):
     combustibleIda = diasLlegarDestino * CONSUMO_COMBUSTIBLE_DIARIO
@@ -22,24 +23,31 @@ def calcularRecursos(cantidadTripulantes, diasLlegarDestino):
             }
 
 # ============================================================
-'''
-MARGEN_MINIMO_COMBUSTIBLE = 10 #se tiene que agregar a la declaracion de constantes del ejercicio 1
-
-def verificarCombustible(combustibleDisponible, combustibleTotalRequerido): #se agrega debajo de las constantes del ejercicio 1    
-    
-
-combustible_adicional = combustible_disponible - combustible_total_requerido
-
-# Salida: bloque que se utiliza para los elementos utilizados en el codigo que requieran verse en la terminal puedan ser mostrados. Esto es necesario para mostrar los recursos requeridos para completar el viaje.
-print(f"Combustible disponible: {combustibleDisponible} unidades")
-print(f"Combustible total requerido: {combustibleTotalRequerido} unidades")
-print(f"Margen adicional de combustible: {combustibleAdicional} unidades")
 
 
-# Se advierte incluso si alcanza para la misión, pero sobra poco.
-if combustible_adicional < MARGEN_MINIMO_COMBUSTIBLE:
-    print("Advertencia: el margen adicional de combustible es bajo.")
-'''
+
+def verificarCombustible(combustibleDisponible, combustibleTotalRequerido):
+    """Verifica si alcanza el combustible para la misión.
+
+    Parámetros:
+        combustibleDisponible (int): unidades disponibles en la nave.
+        combustibleTotalRequerido (int): unidades para ida, regreso y reserva.
+
+    Retorna:
+        bool: True si alcanza el combustible y False si es insuficiente.
+    """
+    combustibleAdicional = combustibleDisponible - combustibleTotalRequerido
+
+    print(f"Combustible disponible: {combustibleDisponible} unidades")
+    print(f"Combustible total requerido: {combustibleTotalRequerido} unidades")
+    print(f"Margen adicional de combustible: {combustibleAdicional} unidades")
+
+    # La advertencia también aplica cuando alcanza, pero sobra poco.
+    if combustibleAdicional < MARGEN_MINIMO_COMBUSTIBLE:
+        print("Advertencia: el margen adicional de combustible es bajo.")
+
+    return combustibleDisponible >= combustibleTotalRequerido
+
 # ============================================================
 
 # Ejercicio 3
@@ -50,7 +58,38 @@ def verificarOxigenoYProvisiones(oxigenoDisponible, oxigenoRequerido, provisione
 # ============================================================
 
 # Ejercicio 4 (Alessandro)
+def autorizarLanzamiento(combustibleSuficiente, soporteSuficiente,
+                        energiaDisponible, energiaRequerida):
+    """Determina si hay recursos suficientes para autorizar el lanzamiento.
 
+    Parámetros:
+        combustibleSuficiente (bool): resultado de verificarCombustible.
+        soporteSuficiente (bool): resultado de verificarOxigenoYProvisiones.
+        energiaDisponible (int): unidades de energía de la nave.
+        energiaRequerida (int): unidades de energía necesarias para la misión.
+
+    Retorna:
+        bool: True si el lanzamiento queda autorizado y False si se rechaza.
+    """
+    energiaSuficiente = energiaDisponible >= energiaRequerida
+    lanzamientoAutorizado = combustibleSuficiente and soporteSuficiente and energiaSuficiente
+
+    if lanzamientoAutorizado:
+        print("Lanzamiento autorizado.")
+    else:
+        print("Lanzamiento no autorizado. La misión debe ser revisada.")
+
+    return lanzamientoAutorizado
+
+recursos = calcularRecursos(3, 5)
+
+combustibleSuficiente = verificarCombustible(95, recursos["totalCombustible"])
+soporteSuficiente = verificarOxigenoYProvisiones(
+    35, recursos["oxigeno"], 18, recursos["provisionRequerida"]
+)
+
+autorizarLanzamiento(combustibleSuficiente, soporteSuficiente, 35, recursos["energiaRequerida"])
+autorizarLanzamiento(combustibleSuficiente, soporteSuficiente, 34, recursos["energiaRequerida"])
 # ============================================================
 
 # Ejercicio 5 (Ethan)
