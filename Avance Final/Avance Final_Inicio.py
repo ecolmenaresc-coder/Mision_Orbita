@@ -87,10 +87,12 @@ def autorizarLanzamiento(combustibleSuficiente, soporteSuficiente,
 
 # Ejercicio 5 (Ethan)
 
-LUNA = 3
-MARTE = 5
-EUROPA = 7
-DESTINO_INVALIDO = 0
+DESTINO_INVALIDO = 0. 
+
+DESTINOS = ("Luna","Marte","Europa")
+DESTINO_LUNA = {"destino": "Luna", "duracionIda": 3, "duracionRegreso": 3, "valorCientifico": 30}
+DESTINO_MARTE = {"destino": "Marte", "duracionIda": 5, "duracionRegreso": 5, "valorCientifico": 60}
+DESTINO_EUROPA = {"destino": "Europa", "duracionIda": 7, "duracionRegreso": 7, "valorCientifico": 90}
 
 def eleccionDestino():
 cantidad_tripulantes = int(input("Ingrese la cantidad de tripulantes: "))
