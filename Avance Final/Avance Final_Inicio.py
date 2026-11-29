@@ -99,7 +99,7 @@ def mostrarDestinos():
         return(f"{contadorDestino}. {destino["destino"]}")
 
 def seleccionarDestino(opcionDestino):
-    if opcionDestino in range: DESTINOS_INFO
+    if opcionDestino in DESTINOS_INFO:
         return(DESTINOS_INFO[0])
     elif opcionDestino == 2:
         return(DESTINOS_INFO[1])
