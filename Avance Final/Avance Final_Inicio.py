@@ -162,3 +162,58 @@ def simularViaje(mision, bitacora):
 # ============================================================
 
 # Ejercicio 8 (Alessandro)
+
+
+def calcularDiasSupervivencia(mision):
+    tripulantes = mision["cantidadTripulantes"]
+    diasPorRecurso = {
+        "oxígeno": mision["oxigeno"] // (tripulantes * CONSUMO_OXIGENO_DIARIO),
+        "provisiones": mision["provisiones"] // tripulantes,
+        "energía": mision["energia"] // CONSUMO_ENERGIA_DIARIO
+    }
+
+    
+    diasSupervivencia = diasPorRecurso["oxígeno"]
+    for dias in diasPorRecurso.values():
+        if dias < diasSupervivencia:
+            diasSupervivencia = dias
+
+    
+    recursosCriticos = []
+    for recurso, dias in diasPorRecurso.items():
+        if dias == diasSupervivencia:
+            recursosCriticos.append(recurso)
+
+    return diasSupervivencia, recursosCriticos
+
+
+def verificarRegreso(mision, bitacora):
+    combustibleDisponible = mision["combustible"]
+    combustibleRequerido = mision["combustibleRegreso"]
+    diferencia = combustibleDisponible - combustibleRequerido
+    regresoPosible = diferencia >= 0
+
+    print(f"Combustible disponible: {combustibleDisponible} unidades")
+    print(f"Combustible requerido para regresar: {combustibleRequerido} unidades")
+
+    if regresoPosible:
+        print("REGRESO POSIBLE")
+        print(f"Combustible estimado después del regreso: {diferencia} unidades")
+        evento = "Combustible de regreso verificado. Regreso posible."
+    else:
+        print("REGRESO NO POSIBLE")
+        print("La tripulación ha quedado varada.")
+        dias, recursosCriticos = calcularDiasSupervivencia(mision)
+        mision["estado"] = "varada"
+        mision["diasSupervivencia"] = dias
+        mision["recursosCriticos"] = recursosCriticos
+
+        detalle = ", ".join(recursosCriticos)
+        print(f"Supervivencia estimada: {dias} días")
+        print(f"Recursos críticos: {detalle}")
+        evento = f"Tripulación varada. Supervivencia: {dias} días. Recursos críticos: {detalle}."
+
+    if evento not in bitacora:
+        bitacora.append(evento)
+
+    return regresoPosible
