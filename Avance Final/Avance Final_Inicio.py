@@ -112,15 +112,6 @@ def seleccionarDestino(opcionDestino):
 
 # Ejercicio 6 (Alessandro)
 def simularViaje(mision, bitacora):
-    """Simula el viaje de ida y actualiza los recursos al completar cada día.
-
-    Parámetros:
-        mision (dict): destino, estado, duración, tripulantes y recursos.
-        bitacora (list): eventos de la misión en orden cronológico.
-
-    Retorna:
-        str: estado de la misión después de intentar el viaje.
-    """
     if mision["estado"] != "autorizada":
         print("Para iniciar el viaje, la misión debe estar autorizada.")
         return mision["estado"]
@@ -130,7 +121,6 @@ def simularViaje(mision, bitacora):
     mision["estado"] = "en viaje"
 
     while mision["diasTranscurridos"] < mision["diasLlegarDestino"]:
-        # Antes de avanzar, se aparta el combustible necesario para regresar.
         combustibleTrasElDia = mision["combustible"] - CONSUMO_COMBUSTIBLE_DIARIO
         recursosSuficientes = (
             combustibleTrasElDia >= mision["combustibleRegreso"]
