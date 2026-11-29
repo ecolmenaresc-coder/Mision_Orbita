@@ -39,3 +39,11 @@ print(f"Margen adicional de combustible: {combustibleAdicional} unidades")
 # Se advierte incluso si alcanza para la misión, pero sobra poco.
 if combustible_adicional < MARGEN_MINIMO_COMBUSTIBLE:
     print("Advertencia: el margen adicional de combustible es bajo.")
+
+# ============================================================
+
+# Ejercicio 3
+
+# ============================================================
+
+# Ejercicio 4
