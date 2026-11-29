@@ -9,6 +9,11 @@ CONSUMO_ENERGIA_DIARIO = 5
 ENERGIA_EXPLORACION = 10
 PROVISIONES_ADICIONALES = 3
 MARGEN_MINIMO_COMBUSTIBLE = 10
+DESTINOS = ("Luna","Marte","Europa")
+DESTINO_LUNA = {"destino": "Luna", "duracionIda": 3, "duracionRegreso": 3, "valorCientifico": 30}
+DESTINO_MARTE = {"destino": "Marte", "duracionIda": 5, "duracionRegreso": 5, "valorCientifico": 60}
+DESTINO_EUROPA = {"destino": "Europa", "duracionIda": 7, "duracionRegreso": 7, "valorCientifico": 90}
+DESTINOS_INFO = (DESTINO_LUNA, DESTINO_MARTE, DESTINO_EUROPA)
 
 def calcularRecursos(cantidadTripulantes, diasLlegarDestino):
     combustibleIda = diasLlegarDestino * CONSUMO_COMBUSTIBLE_DIARIO
@@ -87,19 +92,14 @@ def autorizarLanzamiento(combustibleSuficiente, soporteSuficiente,
 
 # Ejercicio 5 (Ethan)
 
-DESTINOS = ("Luna","Marte","Europa")
-DESTINO_LUNA = {"destino": "Luna", "duracionIda": 3, "duracionRegreso": 3, "valorCientifico": 30}
-DESTINO_MARTE = {"destino": "Marte", "duracionIda": 5, "duracionRegreso": 5, "valorCientifico": 60}
-DESTINO_EUROPA = {"destino": "Europa", "duracionIda": 7, "duracionRegreso": 7, "valorCientifico": 90}
-DESTINOS_INFO = (DESTINO_LUNA, DESTINO_MARTE, DESTINO_EUROPA)
-
-contadorDestino = 0
-for destino in DESTINOS_INFO:
-    contadorDestino += 1
-    print(f"{contadorDestino}. {destino["destino"]}")
+def mostrarDestinos():
+    contadorDestino = 0
+    for destino in DESTINOS_INFO:
+        contadorDestino += 1
+        return(f"{contadorDestino}. {destino["destino"]}")
 
 def seleccionarDestino(opcionDestino):
-    if opcionDestino == 1:
+    if opcionDestino in range: DESTINOS_INFO
         return(DESTINOS_INFO[0])
     elif opcionDestino == 2:
         return(DESTINOS_INFO[1])
