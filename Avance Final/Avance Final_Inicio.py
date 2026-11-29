@@ -80,6 +80,16 @@ def autorizarLanzamiento(combustibleSuficiente, soporteSuficiente,
         print("Lanzamiento no autorizado. La misión debe ser revisada.")
 
     return lanzamientoAutorizado
+
+recursos = calcularRecursos(3, 5)
+
+combustibleSuficiente = verificarCombustible(95, recursos["totalCombustible"])
+soporteSuficiente = verificarOxigenoYProvisiones(
+    35, recursos["oxigeno"], 18, recursos["provisionRequerida"]
+)
+
+autorizarLanzamiento(combustibleSuficiente, soporteSuficiente, 35, recursos["energiaRequerida"])
+autorizarLanzamiento(combustibleSuficiente, soporteSuficiente, 34, recursos["energiaRequerida"])
 # ============================================================
 
 # Ejercicio 5 (Ethan)
