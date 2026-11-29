@@ -38,13 +38,14 @@ def verificarCombustible(combustibleDisponible, combustibleTotalRequerido):
     """
     combustibleAdicional = combustibleDisponible - combustibleTotalRequerido
 
-    print(f"Combustible disponible: {combustibleDisponible} unidades")
-    print(f"Combustible total requerido: {combustibleTotalRequerido} unidades")
-    print(f"Margen adicional de combustible: {combustibleAdicional} unidades")
+#Comentando para luego pegarlo en la funcion del final
+#    print(f"Combustible disponible: {combustibleDisponible} unidades")
+#    print(f"Combustible total requerido: {combustibleTotalRequerido} unidades")
+#    print(f"Margen adicional de combustible: {combustibleAdicional} unidades")
 
     # La advertencia también aplica cuando alcanza, pero sobra poco.
-    if combustibleAdicional < MARGEN_MINIMO_COMBUSTIBLE:
-        print("Advertencia: el margen adicional de combustible es bajo.")
+#    if combustibleAdicional < MARGEN_MINIMO_COMBUSTIBLE:
+#       print("Advertencia: el margen adicional de combustible es bajo.")
 
     return combustibleDisponible >= combustibleTotalRequerido
 
@@ -74,22 +75,14 @@ def autorizarLanzamiento(combustibleSuficiente, soporteSuficiente,
     energiaSuficiente = energiaDisponible >= energiaRequerida
     lanzamientoAutorizado = combustibleSuficiente and soporteSuficiente and energiaSuficiente
 
-    if lanzamientoAutorizado:
-        print("Lanzamiento autorizado.")
-    else:
-        print("Lanzamiento no autorizado. La misión debe ser revisada.")
+#Comentando para luego pegarlo en la funcion del final
+#    if lanzamientoAutorizado:
+#        print("Lanzamiento autorizado.")
+#   else:
+#       print("Lanzamiento no autorizado. La misión debe ser revisada.") 
 
     return lanzamientoAutorizado
 
-recursos = calcularRecursos(3, 5)
-
-combustibleSuficiente = verificarCombustible(95, recursos["totalCombustible"])
-soporteSuficiente = verificarOxigenoYProvisiones(
-    35, recursos["oxigeno"], 18, recursos["provisionRequerida"]
-)
-
-autorizarLanzamiento(combustibleSuficiente, soporteSuficiente, 35, recursos["energiaRequerida"])
-autorizarLanzamiento(combustibleSuficiente, soporteSuficiente, 34, recursos["energiaRequerida"])
 # ============================================================
 
 # Ejercicio 5 (Ethan)
