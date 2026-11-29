@@ -93,8 +93,10 @@ DESTINO_MARTE = {"destino": "Marte", "duracionIda": 5, "duracionRegreso": 5, "va
 DESTINO_EUROPA = {"destino": "Europa", "duracionIda": 7, "duracionRegreso": 7, "valorCientifico": 90}
 DESTINOS_INFO = (DESTINO_LUNA, DESTINO_MARTE, DESTINO_EUROPA)
 
+contadorDestino = 0
 for destino in DESTINOS_INFO:
-    print(destino["destino"])
+    contadorDestino += 1
+    print(f"{contadorDestino}. {destino["destino"]}")
 
 def eleccionDestino():
 cantidad_tripulantes = int(input("Ingrese la cantidad de tripulantes: "))
