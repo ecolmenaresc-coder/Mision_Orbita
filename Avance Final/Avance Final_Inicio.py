@@ -22,7 +22,7 @@ def calcularRecursos(cantidadTripulantes, diasLlegarDestino):
             }
 
 # ============================================================
-
+'''
 MARGEN_MINIMO_COMBUSTIBLE = 10 #se tiene que agregar a la declaracion de constantes del ejercicio 1
 
 def verificarCombustible(combustibleDisponible, combustibleTotalRequerido): #se agrega debajo de las constantes del ejercicio 1    
@@ -39,7 +39,7 @@ print(f"Margen adicional de combustible: {combustibleAdicional} unidades")
 # Se advierte incluso si alcanza para la misión, pero sobra poco.
 if combustible_adicional < MARGEN_MINIMO_COMBUSTIBLE:
     print("Advertencia: el margen adicional de combustible es bajo.")
-
+'''
 # ============================================================
 
 # Ejercicio 3
@@ -55,19 +55,12 @@ def verificarOxigenoYProvisiones(oxigenoDisponible, oxigenoRequerido, provisione
 
 # Ejercicio 5 (Ethan)
 
-CONSUMO_COMBUSTIBLE_DIARIO = 8
-RESERVA_COMBUSTIBLE = 10
-CONSUMO_OXIGENO_DIARIO = 2
-OXIGENO_EMERGENCIA = 5
-CONSUMO_ENERGIA_DIARIO = 5
-ENERGIA_EXPLORACION = 10
-PROVISIONES_ADICIONALES = 3
 LUNA = 3
 MARTE = 5
 EUROPA = 7
 DESTINO_INVALIDO = 0
 
-nombre_mision = input("Escribe el nombre de la mision: ")
+def eleccionDestino():
 cantidad_tripulantes = int(input("Ingrese la cantidad de tripulantes: "))
 
 dias = DESTINO_INVALIDO
