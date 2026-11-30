@@ -101,12 +101,8 @@ def listarDestinos(destinosInfo):
     return nombreDestinos
 
 def seleccionarDestino(opcionDestino):
-    if opcionDestino in DESTINOS_INFO:
-        return(DESTINOS_INFO[0])
-    elif opcionDestino == 2:
-        return(DESTINOS_INFO[1])
-    elif opcionDestino == 3:
-        return(DESTINOS_INFO[2])
+    if 1 <= opcionDestino <= len(DESTINOS_INFO):
+        return(DESTINOS_INFO[opcionDestino - 1])
     else:
         return(None)
     
