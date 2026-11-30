@@ -92,11 +92,13 @@ def autorizarLanzamiento(combustibleSuficiente, soporteSuficiente,
 
 # Ejercicio 5 (Ethan)
 
-def mostrarDestinos():
+def listarDestinos(destinosInfo):
+    nombreDestinos = ""
     contadorDestino = 0
-    for destino in DESTINOS_INFO:
+    for destino in destinosInfo:
         contadorDestino += 1
-        return(f"{contadorDestino}. {destino["destino"]}")
+        nombreDestinos += f"{contadorDestino}. {destino['destino']}\n"
+    return nombreDestinos
 
 def seleccionarDestino(opcionDestino):
     if opcionDestino in DESTINOS_INFO:
