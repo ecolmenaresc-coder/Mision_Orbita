@@ -23,6 +23,15 @@ PUNTOS_TERRENO = 10
 PUNTOS_MUESTRA = 20
 PUNTOS_OBSERVACION = 8
 INCREMENTO = 1
+OPCION_FINALIZAR_EXPLORACION = 4
+ACTIVIDADES = (
+    {"nombre": "Analizar terreno", "costoEnergia": ENERGIA_TERRENO,
+     "costoProvisiones": SIN_CONSUMO, "puntos": PUNTOS_TERRENO, "esMuestra": False},
+    {"nombre": "Recolectar muestra", "costoEnergia": ENERGIA_MUESTRA,
+     "costoProvisiones": PROVISIONES_MUESTRA, "puntos": PUNTOS_MUESTRA, "esMuestra": True},
+    {"nombre": "Realizar observación", "costoEnergia": ENERGIA_OBSERVACION,
+     "costoProvisiones": SIN_CONSUMO, "puntos": PUNTOS_OBSERVACION, "esMuestra": False},
+)
 
 def calcularRecursos(cantidadTripulantes, diasLlegarDestino):
     combustibleIda = diasLlegarDestino * CONSUMO_COMBUSTIBLE_DIARIO
@@ -187,66 +196,126 @@ def simularViaje(mision, bitacora):
 
 # Ejercicio 7 (Ethan)
 
-def ejecutarExploracion(energia, provisiones):
-    puntos_cientificos = 0
-    actividades_realizadas = 0
-    muestras_recolectadas = 0
-    exploracion_activa = True
-    while exploracion_activa:
-        print("\n1. Analizar terreno")
-        print("2. Recolectar muestra")
-        print("3. Realizar observación")
-        print("4. Finalizar exploración")
-        opcion = int(input("Seleccione una opción: "))
-        actividad_valida = False
-        es_muestra = False
-        nombre_actividad = ""
-        costo_energia = 0
-        costo_provisiones = 0
-        puntos_actividad = 0
-        match opcion:
-            case 1:
-                actividad_valida = True
-                nombre_actividad = "Analizar terreno"
-                costo_energia = ENERGIA_TERRENO
-                costo_provisiones = SIN_CONSUMO
-                puntos_actividad = PUNTOS_TERRENO
-            case 2:
-                actividad_valida = True
-                es_muestra = True
-                nombre_actividad = "Recolectar muestra"
-                costo_energia = ENERGIA_MUESTRA
-                costo_provisiones = PROVISIONES_MUESTRA
-                puntos_actividad = PUNTOS_MUESTRA
-            case 3:
-                actividad_valida = True
-                nombre_actividad = "Realizar observación"
-                costo_energia = ENERGIA_OBSERVACION
-                costo_provisiones = SIN_CONSUMO
-                puntos_actividad = PUNTOS_OBSERVACION
-            case 4:
-                exploracion_activa = False
-            case _:
-                print("Opción no válida.")
-        if actividad_valida:
-            if energia >= costo_energia and provisiones >= costo_provisiones:
-                energia = energia - costo_energia
-                provisiones = provisiones - costo_provisiones
-                actividades_realizadas = actividades_realizadas + INCREMENTO
-                puntos_cientificos = puntos_cientificos + puntos_actividad
-                if es_muestra:
-                    muestras_recolectadas = muestras_recolectadas + INCREMENTO
+def verificarExploracion(mision):
+    """
+    Propósito: comprueba si la nave ya llegó al destino y se puede explorar.
+    Parámetros: mision (dict): estado actual de la misión.
+    Retorna: True si el estado es "en destino", False en caso contrario (bool).
+    """
+    return mision["estado"] == "en destino"
 
-                print("Actividad realizada:", nombre_actividad + ".",
-                    "Puntos obtenidos:", puntos_actividad)
+
+def obtenerActividad(opcionActividad):
+    """
+    Propósito: obtiene la actividad científica que corresponde a la opción elegida.
+    Parámetros: opcionActividad (int): número de la actividad, desde 1.
+    Retorna: diccionario (dict) con los datos de la actividad,
+             o None si la opción no corresponde a ninguna.
+    """
+    if 1 <= opcionActividad <= len(ACTIVIDADES):
+        return ACTIVIDADES[opcionActividad - 1]
+    return None
+
+
+def verificarRecursosActividad(mision, actividad):
+    """
+    Propósito: comprueba si hay energía y provisiones para realizar la actividad.
+    Parámetros: mision (dict): estado de la misión.
+                actividad (dict): datos de la actividad elegida.
+    Retorna: True si alcanzan ambos recursos, False si falta alguno (bool).
+    """
+    return (mision["energia"] >= actividad["costoEnergia"]
+            and mision["provisiones"] >= actividad["costoProvisiones"])
+
+
+def registrarActividad(mision, actividad, puntuaciones, bitacora):
+    """
+    Propósito: aplica los efectos de una actividad realizada: descuenta recursos,
+               suma puntos y muestras, guarda la puntuación y anota la bitácora.
+    Parámetros: mision (dict): estado de la misión, se modifica.
+                actividad (dict): datos de la actividad realizada.
+                puntuaciones (list): puntajes obtenidos, se le agrega uno.
+                bitacora (list): eventos de la misión, se le agregan eventos.
+    Retorna: None (modifica las estructuras recibidas).
+    """
+    mision["energia"] -= actividad["costoEnergia"]
+    mision["provisiones"] -= actividad["costoProvisiones"]
+    mision["puntosCientificos"] += actividad["puntos"]
+    puntuaciones.append(actividad["puntos"])
+    bitacora.append(f"Actividad realizada: {actividad['nombre']}.")
+
+    # Solo una recolección completada aumenta el contador de muestras.
+    if actividad["esMuestra"]:
+        mision["muestrasRecolectadas"] += INCREMENTO
+        bitacora.append("Muestra recolectada.")
+
+
+def listarActividades(actividades):
+    """
+    Propósito: arma el texto del menú de actividades, numeradas y una por línea.
+    Parámetros: actividades (tuple): diccionarios con los datos de cada actividad.
+    Retorna: texto con las actividades numeradas (str).
+    """
+    textoActividades = ""
+    contadorActividad = 0
+    for actividad in actividades:
+        contadorActividad += 1
+        textoActividades += f"{contadorActividad}. {actividad['nombre']}\n"
+    return textoActividades
+
+
+def mostrarResumenExploracion(mision, puntuaciones):
+    """
+    Propósito: muestra el resumen de la exploración realizada.
+    Parámetros: mision (dict): estado de la misión.
+                puntuaciones (list): puntajes de las actividades realizadas.
+    Retorna: None (solo muestra información en consola).
+    """
+    print("\nActividades realizadas:", len(puntuaciones))
+    print("Muestras recolectadas:", mision["muestrasRecolectadas"])
+    print("Puntos científicos:", mision["puntosCientificos"])
+    print("Energía restante:", mision["energia"], "unidades")
+    print("Provisiones restantes:", mision["provisiones"], "unidades")
+
+
+def ejecutarExploracion(mision, bitacora, puntuaciones):
+    """
+    Propósito: coordina la exploración: muestra el submenú de actividades, las
+               ejecuta mientras haya recursos y muestra el resumen al terminar.
+    Parámetros: mision (dict): estado de la misión, se modifica.
+                bitacora (list): eventos de la misión, se modifica.
+                puntuaciones (list): puntajes de las actividades, se modifica.
+    Retorna: True si se realizó la exploración, False si no se podía explorar (bool).
+    """
+    if not verificarExploracion(mision):
+        print("No se puede explorar: la nave todavía no ha llegado al destino.")
+        return False
+
+    explorando = True
+    while explorando:
+        print("\n" + listarActividades(ACTIVIDADES), end="")
+        print(f"{OPCION_FINALIZAR_EXPLORACION}. Finalizar exploración")
+        opcion = int(input("Seleccione una opción: "))
+
+        if opcion == OPCION_FINALIZAR_EXPLORACION:
+            explorando = False
+        else:
+            actividad = obtenerActividad(opcion)
+            if actividad is None:
+                print("Opción no válida.")
+            elif verificarRecursosActividad(mision, actividad):
+                registrarActividad(mision, actividad, puntuaciones, bitacora)
+                print(f"Actividad realizada: {actividad['nombre']}. "
+                      f"Puntos obtenidos: {actividad['puntos']}")
             else:
-                print("Recursos insuficientes para realizar la actividad. La exploración finaliza.")
-                exploracion_activa = False
-    print("\nActividades realizadas:", actividades_realizadas)
-    print("Muestras recolectadas:", muestras_recolectadas)
-    print("Puntos científicos:", puntos_cientificos)
-    print("Energía restante:", energia, "unidades")
-    print("Provisiones restantes:", provisiones, "unidades")
+                evento = "Recursos insuficientes. La exploración finaliza."
+                bitacora.append(evento)
+                print(evento)
+                explorando = False
+
+    bitacora.append("Exploración finalizada.")
+    mostrarResumenExploracion(mision, puntuaciones)
+    return True
 
 # ============================================================
 
