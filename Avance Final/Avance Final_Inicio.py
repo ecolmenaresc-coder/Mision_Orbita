@@ -44,6 +44,7 @@ NIVEL_RIESGO_ALTO = "Alto"
 MARGEN_SEGURO_COMBUSTIBLE = 30
 ESTADO_PREPARADA = "preparada"
 VALOR_INICIAL = 0
+PRIMERA_POSICION = 0
 
 def calcularRecursos(cantidadTripulantes, diasLlegarDestino):
     """
@@ -181,10 +182,11 @@ def buscarDestino(posibleDestino):
             return destino
     return None
 
-def prepararMision(cantidadTripulantes, destino, combustible, oxigeno, energia, provisiones):
+def prepararMision(nombreMision, cantidadTripulantes, destino, combustible, oxigeno, energia, provisiones):
     """Crea el diccionario de la misión con sus recursos y contadores iniciales.
 
     Parámetros:
+        nombreMision (str): nombre de la misión.
         cantidadTripulantes (int): número de tripulantes de la misión.
         destino (dict): destino elegido, tomado de DESTINOS_INFO.
         combustible (int): combustible disponible en la nave.
@@ -200,10 +202,12 @@ def prepararMision(cantidadTripulantes, destino, combustible, oxigeno, energia, 
     recursosRequeridos = calcularRecursos(cantidadTripulantes, diasLlegarDestino)
 
     mision = {
+        "nombreMision": nombreMision,
         "cantidadTripulantes": cantidadTripulantes,
         "destino": destino["destino"],
         "diasLlegarDestino": diasLlegarDestino,
         "combustible": combustible,
+        "combustibleIda": recursosRequeridos["combustibleIda"],
         "combustibleRegreso": recursosRequeridos["combustibleRegreso"],
         "oxigeno": oxigeno,
         "energia": energia,
@@ -211,6 +215,7 @@ def prepararMision(cantidadTripulantes, destino, combustible, oxigeno, energia, 
         "diasTranscurridos": VALOR_INICIAL,
         "puntosCientificos": VALOR_INICIAL,
         "muestrasRecolectadas": VALOR_INICIAL,
+        "diasSupervivencia": VALOR_INICIAL,
         "estado": ESTADO_PREPARADA,
     }
     return mision
@@ -434,3 +439,35 @@ def verificarRegreso(mision, bitacora):
         bitacora.append(evento)
 
     return regresoPosible
+
+def calcularEstadisticas(puntuaciones):
+    """Calcula las estadísticas de las puntuaciones de la exploración.
+
+    Parámetros:
+        puntuaciones (list): puntos obtenidos en cada actividad realizada.
+
+    Retorna:
+        dict: cantidad, total, promedio, mayor y menor puntuación;
+              None si todavía no hay actividades registradas.
+    """
+    if len(puntuaciones) == 0:
+        return None
+
+    total = VALOR_INICIAL
+    mayor = puntuaciones[PRIMERA_POSICION]
+    menor = puntuaciones[PRIMERA_POSICION]
+    for puntuacion in puntuaciones:
+        total += puntuacion
+        if puntuacion > mayor:
+            mayor = puntuacion
+        if puntuacion < menor:
+            menor = puntuacion
+
+    cantidad = len(puntuaciones)
+    return {
+        "cantidad": cantidad,
+        "total": total,
+        "promedio": total / cantidad,
+        "mayor": mayor,
+        "menor": menor,
+    }
