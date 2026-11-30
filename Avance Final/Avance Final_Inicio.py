@@ -45,6 +45,10 @@ MARGEN_SEGURO_COMBUSTIBLE = 30
 ESTADO_PREPARADA = "preparada"
 VALOR_INICIAL = 0
 PRIMERA_POSICION = 0
+ESTADO_FINAL_EXITOSA = "Misión exitosa"
+ESTADO_FINAL_PARCIAL = "Misión parcialmente exitosa"
+ESTADO_FINAL_SIN_EXPLORACION = "Misión sin exploración"
+ESTADO_FINAL_FALLIDA = "Misión fallida"
 
 def calcularRecursos(cantidadTripulantes, diasLlegarDestino):
     """
@@ -471,3 +475,96 @@ def calcularEstadisticas(puntuaciones):
         "mayor": mayor,
         "menor": menor,
     }
+
+def ordenarPuntuaciones(puntuaciones, ascendente):
+    """Ordena las puntuaciones con el algoritmo de burbuja.
+
+    Parámetros:
+        puntuaciones (list): puntos obtenidos en cada actividad.
+        ascendente (bool): True ordena de menor a mayor, False de mayor a menor.
+
+    Retorna:
+        list: nueva lista ordenada; la lista original no se modifica.
+    """
+    # Se trabaja sobre una copia para conservar el orden cronológico original.
+    ordenadas = []
+    for puntuacion in puntuaciones:
+        ordenadas.append(puntuacion)
+
+    cantidad = len(ordenadas)
+    for pasada in range(cantidad - INCREMENTO):
+        # En cada pasada el valor más "grande" queda al final, así que ese tramo no se revisa de nuevo.
+        for posicion in range(cantidad - INCREMENTO - pasada):
+            siguiente = posicion + INCREMENTO
+            if ascendente:
+                debeIntercambiar = ordenadas[posicion] > ordenadas[siguiente]
+            else:
+                debeIntercambiar = ordenadas[posicion] < ordenadas[siguiente]
+
+            if debeIntercambiar:
+                ordenadas[posicion], ordenadas[siguiente] = ordenadas[siguiente], ordenadas[posicion]
+    return ordenadas
+
+def determinarEstadoFinal(mision, cantidadActividades):
+    """Determina el estado final de la misión según llegada, regreso y exploración.
+
+    Parámetros:
+        mision (dict): estado actual de la misión.
+        cantidadActividades (int): actividades científicas realizadas.
+
+    Retorna:
+        str: uno de los cuatro estados finales de la misión.
+    """
+    llegoDestino = mision["diasTranscurridos"] >= mision["diasLlegarDestino"]
+    puedeRegresar = mision["combustible"] >= mision["combustibleRegreso"]
+
+    if not llegoDestino:
+        return ESTADO_FINAL_FALLIDA
+    # Si llegó pero no puede regresar, la tripulación está varada.
+    if not puedeRegresar:
+        return ESTADO_FINAL_PARCIAL
+    if cantidadActividades > VALOR_INICIAL:
+        return ESTADO_FINAL_EXITOSA
+    return ESTADO_FINAL_SIN_EXPLORACION
+
+
+def generarResumenFinal(mision, puntuaciones):
+    """Arma el resumen final de la misión como un texto.
+
+    Parámetros:
+        mision (dict): estado actual de la misión.
+        puntuaciones (list): puntos de cada actividad realizada.
+
+    Retorna:
+        str: resumen con misión, recursos, exploración, regreso y estado final.
+    """
+    cantidadActividades = len(puntuaciones)
+    diferenciaCombustible = mision["combustible"] - mision["combustibleRegreso"]
+
+    resumen = "--- INFORMACIÓN DE LA MISIÓN ---\n"
+    resumen += f"Nombre: {mision['nombreMision']}\n"
+    resumen += f"Destino: {mision['destino']}\n"
+    resumen += f"Tripulantes: {mision['cantidadTripulantes']}\n"
+    resumen += f"Duración prevista de ida: {mision['diasLlegarDestino']} días\n"
+    resumen += f"Días completados: {mision['diasTranscurridos']}\n"
+    resumen += "--- RECURSOS ---\n"
+    resumen += f"Combustible restante: {mision['combustible']}\n"
+    resumen += f"Combustible requerido para regresar: {mision['combustibleRegreso']}\n"
+    resumen += f"Diferencia de combustible para el regreso: {diferenciaCombustible}\n"
+    resumen += f"Oxígeno: {mision['oxigeno']} | Energía: {mision['energia']} | Provisiones: {mision['provisiones']}\n"
+    resumen += "--- EXPLORACIÓN ---\n"
+    resumen += f"Actividades realizadas: {cantidadActividades}\n"
+    resumen += f"Muestras recolectadas: {mision['muestrasRecolectadas']}\n"
+    resumen += f"Puntos científicos: {mision['puntosCientificos']}\n"
+    resumen += "--- REGRESO ---\n"
+    if diferenciaCombustible >= VALOR_INICIAL:
+        resumen += "Regreso posible.\n"
+        resumen += f"Combustible disponible: {mision['combustible']} | Requerido: {mision['combustibleRegreso']}\n"
+        resumen += f"Combustible estimado después del regreso: {diferenciaCombustible}\n"
+    else:
+        dias, recursosCriticos = calcularDiasSupervivencia(mision)
+        resumen += "La tripulación está varada.\n"
+        resumen += f"Días estimados de supervivencia: {dias}\n"
+        resumen += f"Recurso limitante: {', '.join(recursosCriticos)}\n"
+    resumen += f"ESTADO FINAL: {determinarEstadoFinal(mision, cantidadActividades)}\n"
+    return resumen
