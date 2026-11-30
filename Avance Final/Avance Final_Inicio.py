@@ -38,6 +38,10 @@ ACTIVIDADES = (
     {"nombre": "Realizar observación", "costoEnergia": ENERGIA_OBSERVACION,
      "costoProvisiones": SIN_CONSUMO, "puntos": PUNTOS_OBSERVACION, "esMuestra": False},
 )
+NIVEL_RIESGO_BAJO = "Bajo"
+NIVEL_RIESGO_MEDIO = "Medio"
+NIVEL_RIESGO_ALTO = "Alto"
+MARGEN_SEGURO_COMBUSTIBLE = 30
 
 def calcularRecursos(cantidadTripulantes, diasLlegarDestino):
     """
@@ -59,10 +63,6 @@ def calcularRecursos(cantidadTripulantes, diasLlegarDestino):
             "totalCombustible": totalCombustible, "oxigeno": oxigeno,
             "energiaRequerida": energiaRequerida, "provisionRequerida": provisionRequerida
             }
-
-# ============================================================
-
-
 
 def verificarCombustible(combustibleDisponible, combustibleTotalRequerido):
     """Verifica si alcanza el combustible para la misión.
@@ -87,10 +87,6 @@ def verificarCombustible(combustibleDisponible, combustibleTotalRequerido):
 
     return combustibleDisponible >= combustibleTotalRequerido
 
-# ============================================================
-
-# Ejercicio 3
-
 def verificarOxigenoYProvisiones(oxigenoDisponible, oxigenoRequerido, provisionesDisponibles, provisionesRequeridas):
     """
     Propósito: comprueba si los recursos de soporte vital alcanzan para la tripulación.
@@ -102,9 +98,6 @@ def verificarOxigenoYProvisiones(oxigenoDisponible, oxigenoRequerido, provisione
     """
     return oxigenoDisponible >= oxigenoRequerido and provisionesDisponibles >= provisionesRequeridas
 
-# ============================================================
-
-# Ejercicio 4 (Alessandro)
 def autorizarLanzamiento(combustibleSuficiente, soporteSuficiente,
                         energiaDisponible, energiaRequerida):
     """Determina si hay recursos suficientes para autorizar el lanzamiento.
@@ -129,7 +122,24 @@ def autorizarLanzamiento(combustibleSuficiente, soporteSuficiente,
 
     return lanzamientoAutorizado
 
-# ============================================================
+def determinarNivelRiesgo(margenCombustible, soporteVitalSuficiente):
+    """Determina el nivel de riesgo de la misión antes del lanzamiento.
+
+    Parámetros:
+        margenCombustible (int): combustible disponible menos combustible
+            total requerido (puede ser negativo).
+        soporteVitalSuficiente (bool): True si alcanzan oxígeno y provisiones.
+
+    Retorna:
+        str: "Alto", "Medio" o "Bajo" según el margen y el soporte vital.
+    """
+    # Sin soporte vital o con margen bajo el mínimo, cualquier imprevisto compromete a la tripulación.
+    if not soporteVitalSuficiente or margenCombustible < MARGEN_MINIMO_COMBUSTIBLE:
+        return NIVEL_RIESGO_ALTO
+    # Hay margen suficiente, pero todavía por debajo del colchón considerado seguro.
+    if margenCombustible < MARGEN_SEGURO_COMBUSTIBLE:
+        return NIVEL_RIESGO_MEDIO
+    return NIVEL_RIESGO_BAJO
 
 #utilizamos ademas de un contador de destino un contador de textos para que de esta forma empieza vacio y en cada vuelta se le agrega una linea nueva
 def listarDestinos(destinosInfo):
@@ -339,11 +349,6 @@ def ejecutarExploracion(mision, bitacora, puntuaciones):
     bitacora.append("Exploración finalizada.")
     mostrarResumenExploracion(mision, puntuaciones)
     return True
-
-# ============================================================
-
-# Ejercicio 8 (Alessandro)
-
 
 def calcularDiasSupervivencia(mision):
     tripulantes = mision["cantidadTripulantes"]
