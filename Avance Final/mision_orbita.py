@@ -83,15 +83,6 @@ def verificarCombustible(combustibleDisponible, combustibleTotalRequerido):
     """
     combustibleAdicional = combustibleDisponible - combustibleTotalRequerido
 
-#Comentando para luego pegarlo en la funcion del final
-#    print(f"Combustible disponible: {combustibleDisponible} unidades")
-#    print(f"Combustible total requerido: {combustibleTotalRequerido} unidades")
-#    print(f"Margen adicional de combustible: {combustibleAdicional} unidades")
-
-    # La advertencia también aplica cuando alcanza, pero sobra poco.
-#    if combustibleAdicional < MARGEN_MINIMO_COMBUSTIBLE:
-#       print("Advertencia: el margen adicional de combustible es bajo.")
-
     return combustibleDisponible >= combustibleTotalRequerido
 
 def verificarOxigenoYProvisiones(oxigenoDisponible, oxigenoRequerido, provisionesDisponibles, provisionesRequeridas):
@@ -120,12 +111,6 @@ def autorizarLanzamiento(combustibleSuficiente, soporteSuficiente,
     """
     energiaSuficiente = energiaDisponible >= energiaRequerida
     lanzamientoAutorizado = combustibleSuficiente and soporteSuficiente and energiaSuficiente
-
-#Comentando para luego pegarlo en la funcion del final
-#    if lanzamientoAutorizado:
-#        print("Lanzamiento autorizado.")
-#   else:
-#       print("Lanzamiento no autorizado. La misión debe ser revisada.") 
 
     return lanzamientoAutorizado
 
@@ -225,6 +210,17 @@ def prepararMision(nombreMision, cantidadTripulantes, destino, combustible, oxig
     return mision
 
 def simularViaje(mision, bitacora):
+    """Simula el viaje de ida día por día, descontando los recursos de cada día.
+
+    Parámetros:
+        mision (dict): estado de la misión, se modifica.
+        bitacora (list): eventos de la misión, se le agregan eventos.
+
+    Retorna:
+        str: estado resultante de la misión: "en destino" si la nave llegó,
+             "fallida" si el viaje se interrumpió, o el estado actual si la
+             misión no estaba autorizada.
+    """
     if mision["estado"] != "autorizada":
         print("Para iniciar el viaje, la misión debe estar autorizada.")
         return mision["estado"]
@@ -381,7 +377,7 @@ def ejecutarExploracion(mision, bitacora, puntuaciones):
                 print(f"Actividad realizada: {actividad['nombre']}. "
                       f"Puntos obtenidos: {actividad['puntos']}")
             else:
-                evento = "Recursos insuficientes. La exploración finaliza."
+                evento = "Recursos insuficientes para realizar la actividad. La exploración finaliza."
                 bitacora.append(evento)
                 print(evento)
                 explorando = False
@@ -391,6 +387,16 @@ def ejecutarExploracion(mision, bitacora, puntuaciones):
     return True
 
 def calcularDiasSupervivencia(mision):
+    """Calcula cuántos días puede sobrevivir la tripulación con los recursos restantes.
+
+    Parámetros:
+        mision (dict): estado de la misión, con tripulantes, oxígeno,
+            provisiones y energía restantes.
+
+    Retorna:
+        tuple: (días de supervivencia (int), lista de recursos críticos (list)).
+               La lista tiene más de un recurso si se agotan el mismo día.
+    """
     tripulantes = mision["cantidadTripulantes"]
     diasPorRecurso = {
         "oxígeno": mision["oxigeno"] // (tripulantes * CONSUMO_OXIGENO_DIARIO),
@@ -414,6 +420,18 @@ def calcularDiasSupervivencia(mision):
 
 
 def verificarRegreso(mision, bitacora):
+    """Verifica si el combustible restante alcanza para regresar.
+
+    Si no alcanza, cambia el estado a "varada" y guarda los días de
+    supervivencia y los recursos críticos en la misión.
+
+    Parámetros:
+        mision (dict): estado de la misión, se modifica si queda varada.
+        bitacora (list): eventos de la misión, se le agrega el resultado.
+
+    Retorna:
+        bool: True si el regreso es posible, False si la tripulación queda varada.
+    """
     combustibleDisponible = mision["combustible"]
     combustibleRequerido = mision["combustibleRegreso"]
     diferencia = combustibleDisponible - combustibleRequerido
