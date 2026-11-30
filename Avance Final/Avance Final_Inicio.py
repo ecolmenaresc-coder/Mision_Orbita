@@ -42,6 +42,8 @@ NIVEL_RIESGO_BAJO = "Bajo"
 NIVEL_RIESGO_MEDIO = "Medio"
 NIVEL_RIESGO_ALTO = "Alto"
 MARGEN_SEGURO_COMBUSTIBLE = 30
+ESTADO_PREPARADA = "preparada"
+VALOR_INICIAL = 0
 
 def calcularRecursos(cantidadTripulantes, diasLlegarDestino):
     """
@@ -178,9 +180,41 @@ def buscarDestino(posibleDestino):
         if posibleDestino == destino["destino"]:
             return destino
     return None
-# ============================================================
 
-# Ejercicio 6 (Alessandro)
+def prepararMision(cantidadTripulantes, destino, combustible, oxigeno, energia, provisiones):
+    """Crea el diccionario de la misión con sus recursos y contadores iniciales.
+
+    Parámetros:
+        cantidadTripulantes (int): número de tripulantes de la misión.
+        destino (dict): destino elegido, tomado de DESTINOS_INFO.
+        combustible (int): combustible disponible en la nave.
+        oxigeno (int): oxígeno disponible en la nave.
+        energia (int): energía disponible en la nave.
+        provisiones (int): provisiones disponibles en la nave.
+
+    Retorna:
+        dict: misión lista para evaluar el lanzamiento, con estado "preparada".
+    """
+    diasLlegarDestino = destino["duracionIda"]
+    # Se reutiliza calcularRecursos para no repetir la fórmula del combustible de regreso.
+    recursosRequeridos = calcularRecursos(cantidadTripulantes, diasLlegarDestino)
+
+    mision = {
+        "cantidadTripulantes": cantidadTripulantes,
+        "destino": destino["destino"],
+        "diasLlegarDestino": diasLlegarDestino,
+        "combustible": combustible,
+        "combustibleRegreso": recursosRequeridos["combustibleRegreso"],
+        "oxigeno": oxigeno,
+        "energia": energia,
+        "provisiones": provisiones,
+        "diasTranscurridos": VALOR_INICIAL,
+        "puntosCientificos": VALOR_INICIAL,
+        "muestrasRecolectadas": VALOR_INICIAL,
+        "estado": ESTADO_PREPARADA,
+    }
+    return mision
+
 def simularViaje(mision, bitacora):
     if mision["estado"] != "autorizada":
         print("Para iniciar el viaje, la misión debe estar autorizada.")
@@ -225,9 +259,6 @@ def simularViaje(mision, bitacora):
     bitacora.append(evento)
     print(evento)
     return mision["estado"]
-# ============================================================
-
-# Ejercicio 7 (Ethan)
 
 def verificarExploracion(mision):
     """
