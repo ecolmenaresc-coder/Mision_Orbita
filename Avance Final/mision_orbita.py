@@ -49,6 +49,8 @@ ESTADO_FINAL_EXITOSA = "Misión exitosa"
 ESTADO_FINAL_PARCIAL = "Misión parcialmente exitosa"
 ESTADO_FINAL_SIN_EXPLORACION = "Misión sin exploración"
 ESTADO_FINAL_FALLIDA = "Misión fallida"
+PRIMERA_OPCION = 1
+MENSAJE_ENTRADA_INVALIDA = "Entrada no válida. Intente de nuevo."
 
 def calcularRecursos(cantidadTripulantes, diasLlegarDestino):
     """
@@ -81,7 +83,6 @@ def verificarCombustible(combustibleDisponible, combustibleTotalRequerido):
     Retorna:
         bool: True si alcanza el combustible y False si es insuficiente.
     """
-    combustibleAdicional = combustibleDisponible - combustibleTotalRequerido
 
     return combustibleDisponible >= combustibleTotalRequerido
 
@@ -545,44 +546,3 @@ def determinarEstadoFinal(mision, cantidadActividades):
         return ESTADO_FINAL_EXITOSA
     return ESTADO_FINAL_SIN_EXPLORACION
 
-
-def generarResumenFinal(mision, puntuaciones):
-    """Arma el resumen final de la misión como un texto.
-
-    Parámetros:
-        mision (dict): estado actual de la misión.
-        puntuaciones (list): puntos de cada actividad realizada.
-
-    Retorna:
-        str: resumen con misión, recursos, exploración, regreso y estado final.
-    """
-    cantidadActividades = len(puntuaciones)
-    diferenciaCombustible = mision["combustible"] - mision["combustibleRegreso"]
-
-    resumen = "--- INFORMACIÓN DE LA MISIÓN ---\n"
-    resumen += f"Nombre: {mision['nombreMision']}\n"
-    resumen += f"Destino: {mision['destino']}\n"
-    resumen += f"Tripulantes: {mision['cantidadTripulantes']}\n"
-    resumen += f"Duración prevista de ida: {mision['diasLlegarDestino']} días\n"
-    resumen += f"Días completados: {mision['diasTranscurridos']}\n"
-    resumen += "--- RECURSOS ---\n"
-    resumen += f"Combustible restante: {mision['combustible']}\n"
-    resumen += f"Combustible requerido para regresar: {mision['combustibleRegreso']}\n"
-    resumen += f"Diferencia de combustible para el regreso: {diferenciaCombustible}\n"
-    resumen += f"Oxígeno: {mision['oxigeno']} | Energía: {mision['energia']} | Provisiones: {mision['provisiones']}\n"
-    resumen += "--- EXPLORACIÓN ---\n"
-    resumen += f"Actividades realizadas: {cantidadActividades}\n"
-    resumen += f"Muestras recolectadas: {mision['muestrasRecolectadas']}\n"
-    resumen += f"Puntos científicos: {mision['puntosCientificos']}\n"
-    resumen += "--- REGRESO ---\n"
-    if diferenciaCombustible >= VALOR_INICIAL:
-        resumen += "Regreso posible.\n"
-        resumen += f"Combustible disponible: {mision['combustible']} | Requerido: {mision['combustibleRegreso']}\n"
-        resumen += f"Combustible estimado después del regreso: {diferenciaCombustible}\n"
-    else:
-        dias, recursosCriticos = calcularDiasSupervivencia(mision)
-        resumen += "La tripulación está varada.\n"
-        resumen += f"Días estimados de supervivencia: {dias}\n"
-        resumen += f"Recurso limitante: {', '.join(recursosCriticos)}\n"
-    resumen += f"ESTADO FINAL: {determinarEstadoFinal(mision, cantidadActividades)}\n"
-    return resumen
