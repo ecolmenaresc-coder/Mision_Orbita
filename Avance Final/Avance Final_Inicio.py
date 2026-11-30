@@ -90,9 +90,13 @@ def autorizarLanzamiento(combustibleSuficiente, soporteSuficiente,
 
 # ============================================================
 
-# Ejercicio 5 (Ethan)
-
+#utilizamos ademas de un contador de destino un contador de textos para que de esta forma empieza vacio y en cada vuelta se le agrega una linea nueva
 def listarDestinos(destinosInfo):
+    """
+    Propósito: arma un texto con los destinos disponibles, numerados y uno por línea.
+    Parámetros: destinosInfo (tuple): diccionarios con la información de cada destino.
+    Retorna: texto con los nombres numerados (str), por ejemplo "1. Luna".
+    """
     nombreDestinos = ""
     contadorDestino = 0
     for destino in destinosInfo:
@@ -101,11 +105,28 @@ def listarDestinos(destinosInfo):
     return nombreDestinos
 
 def seleccionarDestino(opcionDestino):
+    """
+    Propósito: obtiene el destino que corresponde al número elegido en el menú.
+    Parámetros: opcionDestino (int): número del destino, desde 1 hasta la cantidad de destinos.
+    Retorna: diccionario (dict) con la información del destino elegido,
+             o None si el número no corresponde a ningún destino.
+    """
     if 1 <= opcionDestino <= len(DESTINOS_INFO):
         return(DESTINOS_INFO[opcionDestino - 1])
     else:
         return(None)
-    
+
+def buscarDestino(posibleDestino):
+    """
+    Propósito: busca un destino por su nombre recorriendo los destinos registrados.
+    Parámetros: posibleDestino (str): nombre del destino que escribió el usuario.
+    Retorna: diccionario (dict) con la información del destino si existe,
+             o None si no está registrado.
+    """
+    for destino in DESTINOS_INFO:
+        if posibleDestino == destino["destino"]:
+            return destino
+    return None
 # ============================================================
 
 # Ejercicio 6 (Alessandro)
