@@ -55,6 +55,24 @@ SEPARADOR_RECURSOS = ", "
 DIGITO_MINIMO = "0"
 DIGITO_MAXIMO = "9"
 ESPACIO = " "
+ESTADO_VARADA = "varada"
+OPCION_PREPARAR = 1
+OPCION_CONSULTAR_ESTADO = 2
+OPCION_EVALUAR_LANZAMIENTO = 3
+OPCION_INICIAR_VIAJE = 4
+OPCION_EXPLORAR = 5
+OPCION_VERIFICAR_REGRESO = 6
+OPCION_BITACORA = 7
+OPCION_RESULTADOS = 8
+OPCION_DESTINOS = 9
+OPCION_CIENTIFICOS = 10
+OPCION_FINALIZAR = 11
+OPCION_LISTAR_DESTINOS = 1
+OPCION_BUSCAR_DESTINO = 2
+ESTADO_AUTORIZADA = "autorizada"
+ESTADO_NO_AUTORIZADA = "no autorizada"
+ESTADO_FALLIDA = "fallida"
+MENSAJE_SIN_MISION = "Primero debe preparar una misión (opción 1)."
 
 def esEnteroPositivo(texto):
     """Indica si un texto representa un número entero mayor que cero.
@@ -445,8 +463,7 @@ def ejecutarExploracion(mision, bitacora, puntuaciones):
 
     explorando = True
     while explorando:
-        print("\n" + listarActividades(ACTIVIDADES), end="")
-        print(f"{OPCION_FINALIZAR_EXPLORACION}. Finalizar exploración")
+        print("\n" + listarActividades(ACTIVIDADES) + f"{OPCION_FINALIZAR_EXPLORACION}. Finalizar exploración")
         opcion = leerOpcion("Seleccione una opción: ", PRIMERA_OPCION, OPCION_FINALIZAR_EXPLORACION)
 
         if opcion == OPCION_FINALIZAR_EXPLORACION:
@@ -678,3 +695,282 @@ def generarResumenFinal(mision, puntuaciones):
         resumen += f"Recurso limitante: {textoRecursos}\n"
     resumen += f"ESTADO FINAL: {determinarEstadoFinal(mision, cantidadActividades)}\n"
     return resumen
+
+# ============================================================
+# Consultas
+# ============================================================
+
+def generarTextoEstado(mision):
+    """Arma el texto con el estado actual de la misión.
+
+    Parámetros:
+        mision (dict): estado actual de la misión.
+
+    Retorna:
+        str: información de la misión, recursos, avance y exploración.
+    """
+    texto = f"Misión: {mision['nombreMision']}\n"
+    texto += f"Destino: {mision['destino']} | Tripulantes: {mision['cantidadTripulantes']}\n"
+    texto += f"Estado: {mision['estado']}\n"
+    texto += f"Días transcurridos: {mision['diasTranscurridos']} de {mision['diasLlegarDestino']}\n"
+    texto += f"Combustible: {mision['combustible']} | Requerido para llegar: {mision['combustibleIda']} "
+    texto += f"| Requerido para regresar: {mision['combustibleRegreso']}\n"
+    texto += f"Oxígeno: {mision['oxigeno']} | Energía: {mision['energia']} | Provisiones: {mision['provisiones']}\n"
+    texto += f"Puntos científicos: {mision['puntosCientificos']} | Muestras: {mision['muestrasRecolectadas']}\n"
+    # Los días de supervivencia solo existen cuando la tripulación quedó varada.
+    if mision["estado"] == ESTADO_VARADA:
+        texto += f"Días estimados de supervivencia: {mision['diasSupervivencia']}\n"
+    return texto
+
+def listarBitacora(bitacora):
+    """Arma el texto de la bitácora con los eventos numerados en orden cronológico.
+
+    Parámetros:
+        bitacora (list): eventos de la misión, del más antiguo al más reciente.
+
+    Retorna:
+        str: eventos numerados uno por línea; texto vacío si no hay eventos.
+    """
+    textoBitacora = ""
+    contadorEvento = VALOR_INICIAL
+    for evento in bitacora:
+        contadorEvento += INCREMENTO
+        textoBitacora += f"{contadorEvento}. {evento}\n"
+    return textoBitacora
+
+# ============================================================
+# Menú principal
+# ============================================================
+
+def haLlegadoDestino(mision):
+    """Indica si la nave ya completó los días de viaje hasta el destino.
+
+    Parámetros:
+        mision (dict): estado actual de la misión.
+
+    Retorna:
+        bool: True si los días transcurridos alcanzan los días de ida.
+    """
+    return mision["diasTranscurridos"] >= mision["diasLlegarDestino"]
+
+def obtenerTextoMenu():
+    """Arma el texto del menú principal.
+
+    Retorna:
+        str: opciones del menú numeradas, una por línea.
+    """
+    texto = "\n===== MISIÓN ÓRBITA =====\n"
+    texto += "1. Preparar una nueva misión\n"
+    texto += "2. Consultar estado de la misión\n"
+    texto += "3. Evaluar condiciones de lanzamiento\n"
+    texto += "4. Iniciar viaje\n"
+    texto += "5. Realizar exploración\n"
+    texto += "6. Verificar condiciones para el regreso\n"
+    texto += "7. Consultar bitácora\n"
+    texto += "8. Consultar resultados de la misión\n"
+    texto += "9. Consultar y buscar destinos\n"
+    texto += "10. Resultados científicos\n"
+    texto += "11. Finalizar programa\n"
+    return texto
+
+def ejecutarPrepararMision():
+    """Pide los datos de una nueva misión y la prepara.
+
+    Retorna:
+        dict: la misión preparada.
+    """
+    nombreMision = leerTextoNoVacio("Nombre de la misión: ")
+    cantidadTripulantes = leerEnteroPositivo("Cantidad de tripulantes: ")
+    print("\nDestinos disponibles:\n" + listarDestinos(DESTINOS_INFO))
+    opcionDestino = leerOpcion("Seleccione el destino: ", PRIMERA_OPCION, len(DESTINOS_INFO))
+    destino = seleccionarDestino(opcionDestino)
+    combustible = leerEnteroPositivo("Combustible disponible: ")
+    oxigeno = leerEnteroPositivo("Oxígeno disponible: ")
+    energia = leerEnteroPositivo("Energía disponible: ")
+    provisiones = leerEnteroPositivo("Provisiones disponibles: ")
+
+    mision = prepararMision(nombreMision, cantidadTripulantes, destino,
+                            combustible, oxigeno, energia, provisiones)
+    print("Misión preparada correctamente.")
+    return mision
+
+def ejecutarEvaluarLanzamiento(mision, bitacora):
+    """Evalúa los recursos y decide si se autoriza el lanzamiento.
+
+    Parámetros:
+        mision (dict): estado de la misión, se modifica su estado.
+        bitacora (list): eventos de la misión, se le agrega el resultado.
+
+    Retorna:
+        None (muestra el resultado y modifica las estructuras recibidas).
+    """
+    if mision["estado"] != ESTADO_PREPARADA:
+        print("El lanzamiento solo se evalúa en una misión recién preparada.")
+    else:
+        recursos = calcularRecursos(mision["cantidadTripulantes"], mision["diasLlegarDestino"])
+        combustibleSuficiente = verificarCombustible(mision["combustible"], recursos["totalCombustible"])
+        soporteSuficiente = verificarOxigenoYProvisiones(mision["oxigeno"], recursos["oxigeno"],
+                                                         mision["provisiones"], recursos["provisionRequerida"])
+        lanzamientoAutorizado = autorizarLanzamiento(combustibleSuficiente, soporteSuficiente,
+                                                     mision["energia"], recursos["energiaRequerida"])
+        margenCombustible = mision["combustible"] - recursos["totalCombustible"]
+        nivelRiesgo = determinarNivelRiesgo(margenCombustible, soporteSuficiente)
+
+        print(f"Combustible disponible: {mision['combustible']} | requerido: {recursos['totalCombustible']}")
+        print(f"Oxígeno disponible: {mision['oxigeno']} | requerido: {recursos['oxigeno']}")
+        print(f"Provisiones disponibles: {mision['provisiones']} | requeridas: {recursos['provisionRequerida']}")
+        print(f"Energía disponible: {mision['energia']} | requerida: {recursos['energiaRequerida']}")
+        print(f"Margen adicional de combustible: {margenCombustible}")
+        if margenCombustible < MARGEN_MINIMO_COMBUSTIBLE:
+            print("Advertencia: el margen adicional de combustible es bajo.")
+        print(f"Nivel de riesgo: {nivelRiesgo}")
+
+        if lanzamientoAutorizado:
+            mision["estado"] = ESTADO_AUTORIZADA
+            evento = "Lanzamiento autorizado."
+        else:
+            mision["estado"] = ESTADO_NO_AUTORIZADA
+            evento = "Lanzamiento no autorizado. La misión debe ser revisada."
+        bitacora.append(evento)
+        print(evento)
+
+def ejecutarIniciarViaje(mision, bitacora):
+    """Inicia el viaje si el orden de las operaciones lo permite.
+
+    Parámetros:
+        mision (dict): estado de la misión, se modifica.
+        bitacora (list): eventos de la misión, se modifica.
+
+    Retorna:
+        None (muestra mensajes y modifica las estructuras recibidas).
+    """
+    if mision["estado"] == ESTADO_FALLIDA:
+        print("La misión falló y no puede reiniciarse. Prepare una nueva misión.")
+    elif haLlegadoDestino(mision):
+        print("La misión ya llegó a su destino. No se puede iniciar otro viaje.")
+    else:
+        simularViaje(mision, bitacora)
+
+def ejecutarVerificarRegreso(mision, bitacora):
+    """Verifica el combustible de regreso si la nave ya llegó al destino.
+
+    Parámetros:
+        mision (dict): estado de la misión, se modifica.
+        bitacora (list): eventos de la misión, se modifica.
+
+    Retorna:
+        None (muestra mensajes y modifica las estructuras recibidas).
+    """
+    if haLlegadoDestino(mision):
+        verificarRegreso(mision, bitacora)
+        mision["regresoVerificado"] = True
+    else:
+        print("Todavía no se ha llegado al destino; no se puede verificar el regreso.")
+
+def ejecutarConsultarResultados(mision, puntuaciones):
+    """Muestra el resumen final si la misión ya terminó.
+
+    Parámetros:
+        mision (dict): estado de la misión.
+        puntuaciones (list): puntos de cada actividad realizada.
+
+    Retorna:
+        None (solo muestra información en consola).
+    """
+    misionTerminada = mision["estado"] == ESTADO_FALLIDA or mision["regresoVerificado"]
+    if misionTerminada:
+        print(generarResumenFinal(mision, puntuaciones))
+    else:
+        print("La misión aún no termina. Verifique el regreso (opción 6) para ver los resultados.")
+
+def ejecutarConsultaDestinos():
+    """Permite listar los destinos o buscar uno por su nombre.
+
+    Retorna:
+        None (solo interactúa con la consola).
+    """
+    print("\n1. Listar destinos")
+    print("2. Buscar destino por nombre")
+    opcion = leerOpcion("Seleccione una opción: ", PRIMERA_OPCION, OPCION_BUSCAR_DESTINO)
+
+    if opcion == OPCION_LISTAR_DESTINOS:
+        print(listarDestinos(DESTINOS_INFO))
+    else:
+        print("\nDestinos registrados:\n" + listarDestinos(DESTINOS_INFO))
+        nombre = leerTextoNoVacio("Escriba el nombre exacto del destino: ")
+        destino = buscarDestino(nombre)
+        if destino is None:
+            print(f"El destino {nombre} no se encuentra registrado.")
+        else:
+            print(f"Destino encontrado: {destino['destino']} | Días de ida: {destino['duracionIda']} "
+                  f"| Valor científico: {destino['valorCientifico']}")
+
+def ejecutarResultadosCientificos(puntuaciones):
+    """Muestra las puntuaciones, sus estadísticas y sus dos ordenamientos.
+
+    Parámetros:
+        puntuaciones (list): puntos de cada actividad realizada.
+
+    Retorna:
+        None (solo muestra información en consola).
+    """
+    estadisticas = calcularEstadisticas(puntuaciones)
+    if estadisticas is None:
+        print("No hay actividades registradas.")
+    else:
+        print(f"Puntuaciones: {puntuaciones}")
+        print(f"Actividades realizadas: {estadisticas['cantidad']}")
+        print(f"Total de puntos científicos: {estadisticas['total']}")
+        print(f"Promedio por actividad: {estadisticas['promedio']}")
+        print(f"Mayor puntuación: {estadisticas['mayor']}")
+        print(f"Menor puntuación: {estadisticas['menor']}")
+        print(f"De menor a mayor: {ordenarPuntuaciones(puntuaciones, True)}")
+        print(f"De mayor a menor: {ordenarPuntuaciones(puntuaciones, False)}")
+
+def main():
+    """Coordina el sistema: muestra el menú y ejecuta la opción elegida hasta finalizar."""
+    mision = None
+    bitacora = []
+    puntuaciones = []
+    opcion = VALOR_INICIAL
+
+    while opcion != OPCION_FINALIZAR:
+        print(obtenerTextoMenu())
+        opcion = leerOpcion("Seleccione una opción: ", PRIMERA_OPCION, OPCION_FINALIZAR)
+
+        # Estas opciones no dependen de que exista una misión.
+        if opcion == OPCION_PREPARAR:
+            mision = ejecutarPrepararMision()
+            # Una misión nueva empieza con bitácora y puntuaciones nuevas.
+            bitacora = ["Misión creada."]
+            puntuaciones = []
+        elif opcion == OPCION_BITACORA:
+            textoBitacora = listarBitacora(bitacora)
+            if textoBitacora == "":
+                print("La bitácora está vacía.")
+            else:
+                print(textoBitacora)
+        elif opcion == OPCION_DESTINOS:
+            ejecutarConsultaDestinos()
+        elif opcion == OPCION_CIENTIFICOS:
+            ejecutarResultadosCientificos(puntuaciones)
+        elif opcion == OPCION_FINALIZAR:
+            print("Programa finalizado.")
+        # Las demás opciones requieren una misión preparada.
+        elif mision is None:
+            print(MENSAJE_SIN_MISION)
+        elif opcion == OPCION_CONSULTAR_ESTADO:
+            print(generarTextoEstado(mision))
+        elif opcion == OPCION_EVALUAR_LANZAMIENTO:
+            ejecutarEvaluarLanzamiento(mision, bitacora)
+        elif opcion == OPCION_INICIAR_VIAJE:
+            ejecutarIniciarViaje(mision, bitacora)
+        elif opcion == OPCION_EXPLORAR:
+            ejecutarExploracion(mision, bitacora, puntuaciones)
+        elif opcion == OPCION_VERIFICAR_REGRESO:
+            ejecutarVerificarRegreso(mision, bitacora)
+        elif opcion == OPCION_RESULTADOS:
+            ejecutarConsultarResultados(mision, puntuaciones)
+
+
+main()
