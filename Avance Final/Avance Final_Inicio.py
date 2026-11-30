@@ -1,6 +1,12 @@
-# Avance Final
+# ============================================================
+# Archivo: mision_orbita.py
+# Curso: SOFT-01 Principios de Programación 1 - Sección SCP0
+# Integrantes: Alessandro Chacon Alfaro, Ethan Colmenares Castillo, Leidy Colorado Vega
+# Fecha: 30/11/2026 Versión: 3.0
+# Descripción: Sistema integrado que administra el ciclo completo
+# de una misión de exploración espacial.
+# ============================================================
 
-# Declaracion de constantes: valores fijos de la mision definidos al inicio para no repetirlos como numeros sueltos en las formulas
 CONSUMO_COMBUSTIBLE_DIARIO = 8
 RESERVA_COMBUSTIBLE = 10
 CONSUMO_OXIGENO_DIARIO = 2
@@ -34,6 +40,15 @@ ACTIVIDADES = (
 )
 
 def calcularRecursos(cantidadTripulantes, diasLlegarDestino):
+    """
+    Propósito: calcula los recursos que requiere la misión para el viaje de ida y
+               regreso, incluyendo la reserva de combustible y los márgenes de seguridad.
+    Parámetros: cantidadTripulantes (int): número de tripulantes de la misión.
+                diasLlegarDestino (int): días del viaje de ida (el regreso dura lo mismo).
+    Retorna: diccionario (dict) con las claves "combustibleIda", "combustibleRegreso",
+             "totalCombustible", "oxigeno", "energiaRequerida" y "provisionRequerida",
+             todas int.
+    """
     combustibleIda = diasLlegarDestino * CONSUMO_COMBUSTIBLE_DIARIO
     combustibleRegreso = diasLlegarDestino * CONSUMO_COMBUSTIBLE_DIARIO
     totalCombustible = combustibleIda + combustibleRegreso + RESERVA_COMBUSTIBLE
@@ -77,6 +92,14 @@ def verificarCombustible(combustibleDisponible, combustibleTotalRequerido):
 # Ejercicio 3
 
 def verificarOxigenoYProvisiones(oxigenoDisponible, oxigenoRequerido, provisionesDisponibles, provisionesRequeridas):
+    """
+    Propósito: comprueba si los recursos de soporte vital alcanzan para la tripulación.
+    Parámetros: oxigenoDisponible (int): oxígeno con el que cuenta la nave.
+                oxigenoRequerido (int): oxígeno que necesita la misión.
+                provisionesDisponibles (int): provisiones con las que cuenta la nave.
+                provisionesRequeridas (int): provisiones que necesita la misión.
+    Retorna: True si alcanzan el oxígeno y las provisiones, False si falta alguno (bool).
+    """
     return oxigenoDisponible >= oxigenoRequerido and provisionesDisponibles >= provisionesRequeridas
 
 # ============================================================
