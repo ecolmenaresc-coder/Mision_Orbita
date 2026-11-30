@@ -51,6 +51,88 @@ ESTADO_FINAL_SIN_EXPLORACION = "Misión sin exploración"
 ESTADO_FINAL_FALLIDA = "Misión fallida"
 PRIMERA_OPCION = 1
 MENSAJE_ENTRADA_INVALIDA = "Entrada no válida. Intente de nuevo."
+SEPARADOR_RECURSOS = ", "
+DIGITO_MINIMO = "0"
+DIGITO_MAXIMO = "9"
+ESPACIO = " "
+
+def esEnteroPositivo(texto):
+    """Indica si un texto representa un número entero mayor que cero.
+
+    Parámetros:
+        texto (str): lo que escribió el usuario.
+
+    Retorna:
+        bool: True si todos sus caracteres son dígitos y el valor es mayor que cero.
+    """
+    if len(texto) == VALOR_INICIAL:
+        return False
+    # Basta un carácter que no sea dígito para rechazar el texto completo.
+    for caracter in texto:
+        if caracter < DIGITO_MINIMO or caracter > DIGITO_MAXIMO:
+            return False
+    return int(texto) > VALOR_INICIAL
+
+def esTextoNoVacio(texto):
+    """Indica si un texto tiene al menos un carácter distinto de espacio.
+
+    Parámetros:
+        texto (str): lo que escribió el usuario.
+
+    Retorna:
+        bool: True si tiene contenido, False si está vacío o solo tiene espacios.
+    """
+    for caracter in texto:
+        if caracter != ESPACIO:
+            return True
+    return False
+
+def leerEnteroPositivo(mensaje):
+    """Pide un número al usuario hasta que escriba un entero positivo.
+
+    Parámetros:
+        mensaje (str): texto que se muestra al pedir el dato.
+
+    Retorna:
+        int: el entero positivo ingresado.
+    """
+    valor = input(mensaje)
+    while not esEnteroPositivo(valor):
+        print(MENSAJE_ENTRADA_INVALIDA)
+        valor = input(mensaje)
+    return int(valor)
+
+def leerOpcion(mensaje, minimo, maximo):
+    """Pide una opción de menú hasta que esté dentro del rango permitido.
+
+    Parámetros:
+        mensaje (str): texto que se muestra al pedir la opción.
+        minimo (int): menor opción válida.
+        maximo (int): mayor opción válida.
+
+    Retorna:
+        int: opción válida elegida por el usuario.
+    """
+    opcion = leerEnteroPositivo(mensaje)
+    while opcion < minimo or opcion > maximo:
+        print(MENSAJE_ENTRADA_INVALIDA)
+        opcion = leerEnteroPositivo(mensaje)
+    return opcion
+
+def leerTextoNoVacio(mensaje):
+    """Pide un texto al usuario hasta que no esté vacío.
+
+    Parámetros:
+        mensaje (str): texto que se muestra al pedir el dato.
+
+    Retorna:
+        str: el texto ingresado.
+    """
+    texto = input(mensaje)
+    while not esTextoNoVacio(texto):
+        print(MENSAJE_ENTRADA_INVALIDA)
+        texto = input(mensaje)
+    return texto
 
 def calcularRecursos(cantidadTripulantes, diasLlegarDestino):
     """
@@ -365,7 +447,7 @@ def ejecutarExploracion(mision, bitacora, puntuaciones):
     while explorando:
         print("\n" + listarActividades(ACTIVIDADES), end="")
         print(f"{OPCION_FINALIZAR_EXPLORACION}. Finalizar exploración")
-        opcion = int(input("Seleccione una opción: "))
+        opcion = leerOpcion("Seleccione una opción: ", PRIMERA_OPCION, OPCION_FINALIZAR_EXPLORACION)
 
         if opcion == OPCION_FINALIZAR_EXPLORACION:
             explorando = False
@@ -453,10 +535,11 @@ def verificarRegreso(mision, bitacora):
         mision["diasSupervivencia"] = dias
         mision["recursosCriticos"] = recursosCriticos
 
-        detalle = ", ".join(recursosCriticos)
-        print(f"Supervivencia estimada: {dias} días")
-        print(f"Recursos críticos: {detalle}")
-        evento = f"Tripulación varada. Supervivencia: {dias} días. Recursos críticos: {detalle}."
+        detalle = ""
+        for recurso in recursosCriticos:
+            if detalle != "":
+                detalle += SEPARADOR_RECURSOS
+            detalle += recurso
 
     if evento not in bitacora:
         bitacora.append(evento)
@@ -546,3 +629,52 @@ def determinarEstadoFinal(mision, cantidadActividades):
         return ESTADO_FINAL_EXITOSA
     return ESTADO_FINAL_SIN_EXPLORACION
 
+def generarResumenFinal(mision, puntuaciones):
+    """Arma el resumen final de la misión como un texto.
+
+    Parámetros:
+        mision (dict): estado actual de la misión.
+        puntuaciones (list): puntos de cada actividad realizada.
+
+    Retorna:
+        str: resumen con misión, recursos, exploración, regreso y estado final.
+    """
+    cantidadActividades = len(puntuaciones)
+    diferenciaCombustible = mision["combustible"] - mision["combustibleRegreso"]
+    llegoDestino = mision["diasTranscurridos"] >= mision["diasLlegarDestino"]
+
+    resumen = "--- INFORMACIÓN DE LA MISIÓN ---\n"
+    resumen += f"Nombre: {mision['nombreMision']}\n"
+    resumen += f"Destino: {mision['destino']}\n"
+    resumen += f"Tripulantes: {mision['cantidadTripulantes']}\n"
+    resumen += f"Duración prevista de ida: {mision['diasLlegarDestino']} días\n"
+    resumen += f"Días completados: {mision['diasTranscurridos']}\n"
+    resumen += "--- RECURSOS ---\n"
+    resumen += f"Combustible restante: {mision['combustible']}\n"
+    resumen += f"Combustible requerido para regresar: {mision['combustibleRegreso']}\n"
+    resumen += f"Diferencia de combustible para el regreso: {diferenciaCombustible}\n"
+    resumen += f"Oxígeno: {mision['oxigeno']} | Energía: {mision['energia']} | Provisiones: {mision['provisiones']}\n"
+    resumen += "--- EXPLORACIÓN ---\n"
+    resumen += f"Actividades realizadas: {cantidadActividades}\n"
+    resumen += f"Muestras recolectadas: {mision['muestrasRecolectadas']}\n"
+    resumen += f"Puntos científicos: {mision['puntosCientificos']}\n"
+    resumen += "--- REGRESO ---\n"
+    if not llegoDestino:
+        resumen += "La nave no alcanzó el destino; no aplica el regreso.\n"
+    elif diferenciaCombustible >= VALOR_INICIAL:
+        resumen += "Regreso posible.\n"
+        resumen += f"Combustible disponible: {mision['combustible']} | Requerido: {mision['combustibleRegreso']}\n"
+        resumen += f"Combustible estimado después del regreso: {diferenciaCombustible}\n"
+    else:
+        dias, recursosCriticos = calcularDiasSupervivencia(mision)
+        # Se arma el texto de los recursos críticos con un acumulador, separados por coma.
+        textoRecursos = ""
+        for recurso in recursosCriticos:
+            if textoRecursos != "":
+                textoRecursos += SEPARADOR_RECURSOS
+            textoRecursos += recurso
+        resumen += "La tripulación está varada.\n"
+        resumen += f"Días estimados de supervivencia: {dias}\n"
+        resumen += f"Recurso limitante: {textoRecursos}\n"
+    resumen += f"ESTADO FINAL: {determinarEstadoFinal(mision, cantidadActividades)}\n"
+    return resumen
