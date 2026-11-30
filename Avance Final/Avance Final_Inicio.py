@@ -179,6 +179,104 @@ def simularViaje(mision, bitacora):
 # Ejercicio 7 (Ethan)
 
 # ============================================================
+# Archivo: ejercicio7_exploracion.py
+# Curso: SOFT-01 Principios de Programación 1 - Seccion SCP0
+# Integrantes del grupo: Alesandro Chacon Alfaro, Ethan Colmenares Castillo, Leidy Colorado Vega
+# Fecha: 15/11/2026 Versión: 1.0
+# Descripcion: Gestiona actividades de exploración, sus recursos
+# y sus resultados mediante un menu repetitivo.
+# ============================================================
+
+# Constantes: centralizan los costos y premios de cada actividad.
+ENERGIA_TERRENO = 8
+ENERGIA_MUESTRA = 12
+ENERGIA_OBSERVACION = 5
+PROVISIONES_MUESTRA = 2
+SIN_CONSUMO = 0
+PUNTOS_TERRENO = 10
+PUNTOS_MUESTRA = 20
+PUNTOS_OBSERVACION = 8
+INCREMENTO = 1
+
+# Entradas: asume números enteros positivos.
+energia = int(input("Energía disponible (unidades): "))
+provisiones = int(input("Provisiones disponibles (unidades): "))
+
+# Inicialización: los contadores y el acumulador comienzan de cero.
+puntos_cientificos = 0
+actividades_realizadas = 0
+muestras_recolectadas = 0
+exploracion_activa = True
+
+# Ciclo: continúa hasta finalizar o rechazar una actividad.
+while exploracion_activa:
+    print("\n1. Analizar terreno")
+    print("2. Recolectar muestra")
+    print("3. Realizar observación")
+    print("4. Finalizar exploración")
+    opcion = int(input("Seleccione una opción: "))
+
+    # Se reinician los datos temporales para no reutilizar una actividad anterior.
+    actividad_valida = False
+    es_muestra = False
+    nombre_actividad = ""
+    costo_energia = 0
+    costo_provisiones = 0
+    puntos_actividad = 0
+
+    # Selección múltiple: solo las opciones 1, 2 y 3 preparan una actividad.
+    match opcion:
+        case 1:
+            actividad_valida = True
+            nombre_actividad = "Analizar terreno"
+            costo_energia = ENERGIA_TERRENO
+            costo_provisiones = SIN_CONSUMO
+            puntos_actividad = PUNTOS_TERRENO
+        case 2:
+            actividad_valida = True
+            es_muestra = True
+            nombre_actividad = "Recolectar muestra"
+            costo_energia = ENERGIA_MUESTRA
+            costo_provisiones = PROVISIONES_MUESTRA
+            puntos_actividad = PUNTOS_MUESTRA
+        case 3:
+            actividad_valida = True
+            nombre_actividad = "Realizar observación"
+            costo_energia = ENERGIA_OBSERVACION
+            costo_provisiones = SIN_CONSUMO
+            puntos_actividad = PUNTOS_OBSERVACION
+        case 4:
+            exploracion_activa = False
+        case _:
+            print("Opción no válida.")
+
+    # Se comprueban ambos recursos antes de modificar el estado de la misión.
+    if actividad_valida:
+        if energia >= costo_energia and provisiones >= costo_provisiones:
+            energia = energia - costo_energia
+            provisiones = provisiones - costo_provisiones
+            actividades_realizadas = actividades_realizadas + INCREMENTO
+            puntos_cientificos = puntos_cientificos + puntos_actividad
+
+            # Solo una recolección completada aumenta el contador de muestras.
+            if es_muestra:
+                muestras_recolectadas = muestras_recolectadas + INCREMENTO
+
+            print("Actividad realizada:", nombre_actividad + ".",
+                  "Puntos obtenidos:", puntos_actividad)
+        else:
+            print("Recursos insuficientes para realizar la actividad. La exploración finaliza.")
+            exploracion_activa = False
+
+# Salidas: el resumen se muestra para ambas formas de terminar el ciclo.
+print("\nActividades realizadas:", actividades_realizadas)
+print("Muestras recolectadas:", muestras_recolectadas)
+print("Puntos científicos:", puntos_cientificos)
+print("Energía restante:", energia, "unidades")
+print("Provisiones restantes:", provisiones, "unidades")
+
+
+# ============================================================
 
 # Ejercicio 8 (Alessandro)
 
