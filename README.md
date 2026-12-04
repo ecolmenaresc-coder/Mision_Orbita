@@ -1,54 +1,33 @@
-# 🚀 Misión Órbita — Avance 1
+# Misión Órbita
 
-**Curso:** SOFT-01 Principios de Programación 1  
-**Sección:** SCP0
+Simulador de exploración espacial desarrollado en Python para el curso SOFT-01
+Principios de Programación 1 de la Universidad CENFOTEC. Desde un menú de consola
+se puede preparar una misión, autorizar el lanzamiento, simular el viaje, realizar
+actividades científicas y verificar si la nave tiene combustible para regresar.
 
-## 👨‍💻 Integrantes
+## Integrantes
 
-- Leidy Betsua Colorado Vega
-- Ethan Joseph Colmenares Castillo
 - Victor Alesandro Chacón Alfaro
+- Ethan Colmenares Castillo
 
-## 📂 Estructura del proyecto
+## Cómo ejecutar el proyecto
 
-El repositorio está organizado de la siguiente manera:
+1. Instalá Python 3. El programa utiliza únicamente funciones y estructuras
+   incluidas en Python.
+2. Descargá o cloná el repositorio y abrí la carpeta `Mision_Orbita` en VS Code.
+3. Abrí una terminal en esa carpeta y ejecutá el comando correspondiente.
 
-```text
-mision-orbita/
-│
-├── README.md
-│
-├── avance1/
-│   ├── ejercicio1_recursos.py
-│   ├── ejercicio2_combustible.py
-│   ├── ejercicio3_soporte_tripulacion.py
-│   └── ejercicio4_autorizacion.py
-│
-└── documentacion/
-    └── avance1/
-        ├── Archivos PDF
-        ├── Diagramas .drawio
-        └── Diagramas .png
+**En macOS o Linux**
+
+```bash
+python3 "Avance Final/mision_orbita.py"
 ```
 
-## 🛰️ Descripción del proyecto
+**En Windows**
 
-Misión Órbita es un proyecto académico desarrollado en Python
-que permite aplicar conceptos fundamentales de programación
-mediante ejercicios relacionados con una misión espacial.
+```powershell
+py "Avance Final/mision_orbita.py"
+```
 
-## 💻 Ejercicios
-
-### Ejercicio 1: Cálculo de recursos
-Programa para calcular los recursos necesarios para la misión.
-
-### Ejercicio 2: Verificación de combustible
-Programa para verificar las condiciones del combustible.
-
-### Ejercicio 3: Soporte de tripulación
-Programa que verifica si el oxígeno y las provisiones
-disponibles son suficientes para la tripulación.
-
-### Ejercicio 4: Autorización
-Programa correspondiente al proceso de autorización
-de la misión.
+Al iniciar, aparecerá el menú **MISIÓN ÓRBITA**. Elegí la opción **1** para
+preparar una nueva misión o la opción **11** para finalizar el programa.
